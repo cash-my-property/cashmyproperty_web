@@ -2118,6 +2118,7 @@ export const content = {
       "call": "اتصال",
       "whatsapp": "واتساب",
       "email": "بريد",
+      "contactUnavailable": "لم نتمكن من العثور على وسيلة تواصل لهذا المشروع حالياً. يرجى المحاولة لاحقاً.",
       "whatsappMessage": "مرحباً، أنا مهتم بمشروع \"{name}\" المعروض على Cash My Property. هل يمكنكم مشاركة الوحدات المتاحة والأسعار؟\n\n{url}"
     },
     "enquiry": {

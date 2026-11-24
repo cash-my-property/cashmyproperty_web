@@ -1,30 +1,29 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowLeft, Building2, CalendarClock, CheckCircle2, Download, ExternalLink, Globe, Hammer, Mail, MapPin, Percent, Phone, PlayCircle, ShieldCheck,
+  ArrowLeft, Loader2, Building2, CalendarClock, CheckCircle2, Download, ExternalLink, Globe, Hammer, Mail, MapPin, Percent, Phone, PlayCircle, ShieldCheck,
 } from "lucide-react";
 import Dirham from "@/components/Dirham";
 import { useDictionary } from "@/components/DictionaryProvider";
 import PropertyMapCard from "@/components/listings/PropertyMapCard";
-import ProjectEnquiryForm from "@/components/projects/ProjectEnquiryForm";
-import type { PublicProjectDetail } from "@/services/connectPublicService";
+import PropertyGallery from "@/components/listings/PropertyGallery";
+import { WhatsAppIcon } from "@/components/listings/AgentContactSidebar";
+import { useState } from "react";
+import connectPublicService, { type ProjectContactResult, type PublicProjectDetail } from "@/services/connectPublicService";
 import { getOptimizedImageUrl } from "@/utils/imageUrl";
-import { formatAmenity, formatPropertyType } from "@/utils/formatters";
+import { formatAmenity } from "@/utils/formatters";
 import { safeExternalUrl } from "@/utils/safeUrl";
 import { whatsappLink } from "@/lib/whatsapp";
-
-const PLACEHOLDER = "/property-placeholder.svg";
 
 /** New Project detail — GET /projects/:ref ka data. Jo field na ho wo section / row nahi dikhta. */
 export default function ProjectDetailClient({ project, locale }: { project: PublicProjectDetail | null; locale: string }) {
   const { dict } = useDictionary();
   const t = dict.projectsPage;
   const d = t.detail;
-  const [active, setActive] = useState(0);
-  const [broken, setBroken] = useState<Set<string>>(() => new Set());
+  const [loadingChannel, setLoadingChannel] = useState<string | null>(null);
+  const [contactMissing, setContactMissing] = useState(false);
 
   if (!project) {
     return (
@@ -38,8 +37,7 @@ export default function ProjectDetailClient({ project, locale }: { project: Publ
 
   const p = project;
   const photos = (p.photos?.length ? p.photos.map((ph) => ph.url) : p.coverPhoto ? [p.coverPhoto] : []).filter(Boolean);
-  const src = (u: string) => (broken.has(u) ? PLACEHOLDER : getOptimizedImageUrl(u));
-  const markBroken = (u: string) => setBroken((prev) => (prev.has(u) ? prev : new Set(prev).add(u)));
+  const src = (u: string) => getOptimizedImageUrl(u);
   const place = [p.community, p.emirate].filter(Boolean).join(", ");
   const stageLabel = p.stage ? (t.stages as Record<string, string>)[p.stage] || p.stage : "";
   const statusLabel = p.status && p.status !== "LIVE" ? (t.status as Record<string, string>)[p.status] || "" : "";
@@ -50,12 +48,32 @@ export default function ProjectDetailClient({ project, locale }: { project: Publ
   const videoUrl = safeExternalUrl(p.video?.url);
   const brochureUrl = safeExternalUrl(p.brochure?.url);
   const devWebsite = safeExternalUrl(dev?.website);
-  // URL click pe banta hai (server pe window nahi — render mein banao to hydration mismatch)
-  const openWhatsApp = () => {
-    const link = whatsappLink(dev?.whatsapp, d.whatsappMessage.replace("{name}", p.name).replace("{url}", window.location.href));
-    if (link) window.open(link, "_blank", "noopener,noreferrer");
+  // Listing jaisa: click → POST /projects/:ref/enquire { channel } → lead developer ke Enquiries inbox mein,
+  // response mein number (assigned member ya developer ka sales contact). Guest bhi. API fail ho to detail ke contact se.
+  const handleContact = async (channel: "CALL" | "WHATSAPP" | "EMAIL") => {
+    setContactMissing(false);
+    setLoadingChannel(channel);
+    let res: ProjectContactResult | null = null;
+    try {
+      res = await connectPublicService.enquireProject(p.projectRef, channel);
+    } catch (err) {
+      console.error("Project contact error:", err);
+    } finally {
+      setLoadingChannel(null);
+    }
+    if (channel === "WHATSAPP") {
+      // Message hamara (project ka naam + page URL); window click pe hi padhte hain (hydration safe)
+      const link = whatsappLink(res?.whatsapp || dev?.whatsapp, d.whatsappMessage.replace("{name}", p.name).replace("{url}", window.location.href));
+      if (link) return void window.open(link, "_blank", "noopener,noreferrer");
+    } else if (channel === "CALL") {
+      const tel = (res?.phone || dev?.phone || "").replace(/[^\d+]/g, "");
+      if (tel) return void (window.location.href = `tel:${tel}`);
+    } else {
+      const mail = res?.email || dev?.email;
+      if (mail) return void (window.location.href = `mailto:${mail}?subject=${encodeURIComponent(res?.emailSubject || p.name)}`);
+    }
+    setContactMissing(true);
   };
-  const hasWhatsApp = !!dev?.whatsapp?.replace(/\D/g, "");
 
   const keyInfo: Array<[string, string]> = ([
     [d.stage, stageLabel],
@@ -72,42 +90,26 @@ export default function ProjectDetailClient({ project, locale }: { project: Publ
 
   return (
     <main className="flex-1 bg-[#F4F5F7] dark:bg-[#091711] min-h-screen pt-24 sm:pt-28 pb-16 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <Link href={`/${locale}/projects`} className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-[#1A3626] dark:hover:text-[#5CD284] mb-5">
           <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {d.back}
         </Link>
 
-        {/* Gallery */}
-        {photos.length > 0 && (
-          <div className="mb-6">
-            <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-3xl overflow-hidden bg-gray-200 dark:bg-[#102418]">
-              <Image src={src(photos[active])} alt={p.name} fill priority sizes="100vw" className="object-cover" onError={() => markBroken(photos[active])} />
-              <div className="absolute top-4 start-4 flex flex-wrap gap-2">
-                {stageLabel && <span className="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#1A3626]/90 text-white">{stageLabel}</span>}
-                {statusLabel && <span className="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#c9a14b] text-[#1A3626]">{statusLabel}</span>}
-              </div>
-            </div>
-            {photos.length > 1 && (
-              <div className="mt-3 flex gap-2 overflow-x-auto scrollbar-none">
-                {photos.map((u, i) => (
-                  <button
-                    key={u + i}
-                    type="button"
-                    onClick={() => setActive(i)}
-                    aria-label={`Photo ${i + 1}`}
-                    className={`relative shrink-0 w-24 h-16 rounded-xl overflow-hidden border-2 cursor-pointer ${i === active ? "border-[#5CD284]" : "border-transparent opacity-80 hover:opacity-100"}`}
-                  >
-                    <Image src={src(u)} alt="" fill sizes="96px" className="object-cover" onError={() => markBroken(u)} />
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main column */}
           <div className="lg:col-span-2 flex flex-col gap-6 min-w-0">
+            {/* Photo gallery — listing detail jaisi (shared component) */}
+            <PropertyGallery
+              images={photos.map(src)}
+              title={p.name}
+              overlay={(stageLabel || statusLabel) ? (
+                <>
+                  {stageLabel && <span className="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#1A3626]/90 text-white">{stageLabel}</span>}
+                  {statusLabel && <span className="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#c9a14b] text-[#1A3626]">{statusLabel}</span>}
+                </>
+              ) : undefined}
+            />
+
             <section className="bg-white dark:bg-[#102418] rounded-3xl p-6 border border-gray-100 dark:border-[#1A3626]">
               <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-1" style={{ fontFamily: "var(--font-playfair), serif" }}>{p.name}</h1>
               {place && <p className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1.5"><MapPin className="w-4 h-4 text-[#5CD284] shrink-0" /> {place}</p>}
@@ -161,41 +163,6 @@ export default function ProjectDetailClient({ project, locale }: { project: Publ
               )}
             </section>
 
-            {/* Unit types */}
-            {!!p.unitTypes?.length && (
-              <section className="bg-white dark:bg-[#102418] rounded-3xl p-6 border border-gray-100 dark:border-[#1A3626]">
-                <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">{d.units}</h2>
-                <div className="overflow-x-auto -mx-2">
-                  <table className="w-full min-w-[520px] text-sm">
-                    <thead>
-                      <tr className="text-start text-[11px] uppercase tracking-wider text-gray-400">
-                        <th className="px-2 py-2 text-start font-bold">{d.unitType}</th>
-                        <th className="px-2 py-2 text-start font-bold">{d.unitBeds}</th>
-                        <th className="px-2 py-2 text-start font-bold">{d.unitSize}</th>
-                        <th className="px-2 py-2 text-start font-bold">{d.unitPrice}</th>
-                        <th className="px-2 py-2 text-start font-bold" />
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-100 dark:divide-[#1A3626]">
-                      {p.unitTypes.map((u) => (
-                        <tr key={u.id} className="text-gray-800 dark:text-gray-100">
-                          <td className="px-2 py-3 font-semibold">{u.label}<span className="block text-xs font-normal text-gray-500">{formatPropertyType(u.type?.toUpperCase(), locale)}</span></td>
-                          <td className="px-2 py-3">{u.beds == null ? "—" : u.beds === 0 ? t.studio : u.beds}</td>
-                          <td className="px-2 py-3 tabular-nums" dir="ltr">{u.sizeFrom ? (u.sizeTo && u.sizeTo !== u.sizeFrom ? `${u.sizeFrom.toLocaleString()}–${u.sizeTo.toLocaleString()}` : u.sizeFrom.toLocaleString()) : "—"}</td>
-                          <td className="px-2 py-3 font-bold tabular-nums">{u.priceFrom ? <span className="inline-flex items-baseline gap-1"><Dirham /> {u.priceFrom.toLocaleString()}</span> : "—"}</td>
-                          <td className="px-2 py-3">
-                            <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${u.available ? "bg-[#5CD284]/15 text-[#1A3626] dark:text-[#5CD284]" : "bg-gray-100 dark:bg-[#163321] text-gray-500"}`}>
-                              {u.available ? d.available : d.soldOut}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            )}
-
             {/* Payment plan */}
             {!!p.paymentPlan?.length && (
               <section className="bg-white dark:bg-[#102418] rounded-3xl p-6 border border-gray-100 dark:border-[#1A3626]">
@@ -245,13 +212,6 @@ export default function ProjectDetailClient({ project, locale }: { project: Publ
                 </dl>
               </section>
             )}
-
-            {/* Location — sirf jab geo ya jagah ho (map card khud hide hota hai) */}
-            {(p.geo || place) && (
-              <section>
-                <PropertyMapCard coordinates={p.geo ? { lat: p.geo.lat, lng: p.geo.lng } : null} location={place} title={p.name} />
-              </section>
-            )}
           </div>
 
           {/* Sidebar */}
@@ -269,23 +229,19 @@ export default function ProjectDetailClient({ project, locale }: { project: Publ
                   </div>
                 </div>
                 {dev.about && <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed line-clamp-4">{dev.about}</p>}
-                {(dev.phone || hasWhatsApp || dev.email || devWebsite) && (
-                  <div className="flex flex-wrap gap-2">
-                    {dev.phone && (
-                      <a href={`tel:${dev.phone.replace(/[^\d+]/g, "")}`} className="flex-1 basis-[90px] py-2.5 rounded-xl border border-gray-200 dark:border-[#1A3626] text-sm font-bold text-gray-800 dark:text-gray-100 flex items-center justify-center gap-1.5 hover:bg-gray-50 dark:hover:bg-[#163321]">
-                        <Phone className="w-4 h-4" /> {d.call}
-                      </a>
-                    )}
-                    {hasWhatsApp && (
-                      <button type="button" onClick={openWhatsApp} className="flex-1 basis-[90px] py-2.5 rounded-xl bg-[#25D366] text-white text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer">
-                        {d.whatsapp}
-                      </button>
-                    )}
-                    {dev.email && (
-                      <a href={`mailto:${dev.email}?subject=${encodeURIComponent(p.name)}`} className="flex-1 basis-[90px] py-2.5 rounded-xl border border-gray-200 dark:border-[#1A3626] text-sm font-bold text-gray-800 dark:text-gray-100 flex items-center justify-center gap-1.5 hover:bg-gray-50 dark:hover:bg-[#163321]">
-                        <Mail className="w-4 h-4" /> {d.email}
-                      </a>
-                    )}
+                {/* Contact CTAs — listing detail (AgentContactSidebar) jaise: hamesha teeno, number click pe API se */}
+                {(
+                  <div className="flex flex-col gap-2.5 pt-3 border-t border-gray-100 dark:border-[#1A3626]">
+                    <button type="button" onClick={() => handleContact("WHATSAPP")} disabled={loadingChannel !== null} className="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-sm hover:shadow-md cursor-pointer disabled:opacity-60">
+                      {loadingChannel === "WHATSAPP" ? <Loader2 className="w-4 h-4 animate-spin" /> : <WhatsAppIcon className="w-4 h-4" />} <span>{d.whatsapp}</span>
+                    </button>
+                    <button type="button" onClick={() => handleContact("CALL")} disabled={loadingChannel !== null} className="w-full py-3 px-4 rounded-xl bg-[#1A3626] hover:bg-[#12261b] dark:bg-[#5CD284] dark:hover:bg-[#4cb870] text-white dark:text-[#0A1C12] font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-sm hover:shadow-md cursor-pointer disabled:opacity-60">
+                      {loadingChannel === "CALL" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Phone className="w-4 h-4" />} <span>{d.call}</span>
+                    </button>
+                    <button type="button" onClick={() => handleContact("EMAIL")} disabled={loadingChannel !== null} className="w-full py-3 px-4 rounded-xl bg-gray-100 dark:bg-[#163321] hover:bg-gray-200 dark:hover:bg-[#1f422b] text-gray-800 dark:text-gray-200 font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60">
+                      {loadingChannel === "EMAIL" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Mail className="w-4 h-4" />} <span>{d.email}</span>
+                    </button>
+                    {contactMissing && <p role="status" className="text-xs text-center text-gray-500 dark:text-gray-400">{d.contactUnavailable}</p>}
                     {devWebsite && (
                       <a href={devWebsite} target="_blank" rel="noopener noreferrer" className="w-full py-2 text-xs font-bold text-[#1A3626] dark:text-[#5CD284] flex items-center justify-center gap-1.5 hover:underline">
                         <Globe className="w-3.5 h-3.5" /> {d.website} <ExternalLink className="w-3 h-3" />
@@ -316,9 +272,10 @@ export default function ProjectDetailClient({ project, locale }: { project: Publ
               </div>
             )}
 
-            <div className="bg-white dark:bg-[#102418] rounded-3xl p-6 border border-gray-100 dark:border-[#1A3626]">
-              <ProjectEnquiryForm projectRef={p.projectRef} units={p.unitTypes} />
-            </div>
+            {/* Location — listing jaisa: sidebar mein contact card ke neeche (sirf jab geo ya jagah ho) */}
+            {(p.geo || place) && (
+              <PropertyMapCard coordinates={p.geo ? { lat: p.geo.lat, lng: p.geo.lng } : null} location={place} title={p.name} />
+            )}
           </aside>
         </div>
       </div>

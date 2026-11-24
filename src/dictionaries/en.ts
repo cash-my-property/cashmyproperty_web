@@ -2116,6 +2116,7 @@ export const content = {
       "call": "Call",
       "whatsapp": "WhatsApp",
       "email": "Email",
+      "contactUnavailable": "We could not find a contact for this project right now. Please try again later.",
       "whatsappMessage": "Hi, I'm interested in the project \"{name}\" on Cash My Property. Could you share availability and prices?\n\n{url}"
     },
     "enquiry": {

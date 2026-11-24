@@ -73,17 +73,6 @@ export interface PublicProjectCard {
   developer?: { id: string; name: string; logo?: string | null } | null;
 }
 
-export interface PublicProjectUnit {
-  id: string;
-  label: string;
-  type: string;
-  beds: number | null;
-  sizeFrom?: number | null;
-  sizeTo?: number | null;
-  priceFrom?: number | null;
-  available: boolean;
-}
-
 export interface PublicProjectDetail extends PublicProjectCard {
   description?: string | null;
   /** "Number of buildings" — null = developer ne nahi bataya */
@@ -98,7 +87,6 @@ export interface PublicProjectDetail extends PublicProjectCard {
   geo?: { lat: number; lng: number } | null;
   rera?: string | null;
   escrowBank?: string | null;
-  unitTypes?: PublicProjectUnit[];
   paymentPlan?: { milestone: string; share: number; due?: string | null }[];
   photos?: { url: string; caption?: string | null; cover?: boolean }[];
   brochure?: { url: string; fileName?: string | null } | null;
@@ -131,16 +119,17 @@ export interface PublicProjectQuery {
   limit?: number;
 }
 
-export interface PublicProjectEnquiry {
-  name: string;
-  phone: string;
+/** POST /projects/:ref/enquire ka response — listing contact jaisa: lead ban gayi, ab number / email */
+export interface ProjectContactResult {
+  channel: "CALL" | "WHATSAPP" | "EMAIL";
+  projectRef: string;
+  contactName?: string | null;
+  phone?: string | null;
+  whatsapp?: string | null;
+  whatsappUrl?: string | null;
   email?: string | null;
-  unitTypeId?: string | null;
-  budget?: { min: number | null; max: number | null } | null;
-  nationality?: string | null;
-  intent?: "LIVE_IN" | "INVESTOR" | null;
+  emailSubject?: string | null;
   message?: string | null;
-  channel?: "CALL" | "WHATSAPP" | "EMAIL" | null;
 }
 
 export interface PublicPagination {
@@ -492,9 +481,9 @@ export const connectPublicService = {
     return res.data?.data;
   },
 
-  /** Buyer enquiry → developer ke Enquiries inbox (CRM lead) */
-  async enquireProject(ref: string, body: PublicProjectEnquiry): Promise<{ received: boolean; message?: string }> {
-    const res = await api.post(`${PUBLIC_API_PREFIX}/projects/${encodeURIComponent(ref)}/enquire`, body);
+  /** Project CTA (Call / WhatsApp / Email) — lead developer ke Enquiries inbox mein, response mein number. Guest bhi. */
+  async enquireProject(ref: string, channel: "CALL" | "WHATSAPP" | "EMAIL"): Promise<ProjectContactResult> {
+    const res = await api.post(`${PUBLIC_API_PREFIX}/projects/${encodeURIComponent(ref)}/enquire`, { channel });
     return res.data?.data;
   },
 
