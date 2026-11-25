@@ -132,6 +132,37 @@ export interface ProjectContactResult {
   message?: string | null;
 }
 
+/** GET /packages — subscription credit packages (qeemat server banata hai: credits × rate, VAT, yearly muqabla) */
+export interface PublicPackageAmount { net: number; vat: number; total: number }
+export interface PublicPackageCard {
+  id: string;
+  key: string;
+  name: string;
+  audience?: string;
+  billingPeriod: "MONTHLY" | "YEARLY";
+  featured: boolean;
+  badgeText?: string | null;
+  highlights?: string[];
+  sortOrder?: number;
+  pricing: {
+    billingPeriod: "MONTHLY" | "YEARLY";
+    price: PublicPackageAmount;
+    perMonth: number;
+    year: PublicPackageAmount;
+    credits: { perMonth: number; bonusPerMonth: number; bonusMonths: number; firstYear: number };
+    effectivePerCredit: number | null;
+    vatPct: number;
+    months: number;
+  };
+  comparison?: { monthlyAed: number; twelveMonths: number; saving: number; savingPct: number | null } | null;
+}
+export interface PublicPackages {
+  monthly: PublicPackageCard[];
+  yearly: PublicPackageCard[];
+  rates: { vatPct: number; months: number; aedPerCredit: number };
+  terms: string[];
+}
+
 export interface PublicPagination {
   total: number;
   page: number;

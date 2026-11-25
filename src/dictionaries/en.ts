@@ -2034,13 +2034,13 @@ export const content = {
     "metaDescription": "Simple listing credit packages for UAE brokerages and developers. AED 1 per credit, billed monthly, no contract — cancel anytime.",
     "tag": "No contract · Cancel anytime",
     "title": "Listing Credit Packages",
-    "subtitle": "AED 1 per credit, billed monthly. No lock-in, cancel anytime. Credits per listing depend on community, sale or rent, and price band.",
+    "subtitle": "AED {rate} per credit, billed monthly. No lock-in, cancel anytime. Credits per listing depend on community, sale or rent, and price band.",
     "monthly": "Monthly payment",
-    "yearly": "Pay yearly (−5%)",
+    "yearly": "Pay yearly (−{pct}%)",
     "perMonth": "/ month",
     "perYear": "/ year",
     "billedMonthly": "Billed monthly · cancel anytime · excl. VAT",
-    "yearlyNote": "Optional yearly prepay, 5% off · {amount} before discount",
+    "yearlyNote": "Optional yearly prepay, {pct}% off · {amount} before discount",
     "mostPopular": "Most popular",
     "monthlyCredits": "Monthly credits",
     "bonusCredits": "Bonus credits",
@@ -2053,30 +2053,8 @@ export const content = {
     "effective": "Effective price per credit",
     "cta": "Get started",
     "termsTitle": "Terms & Conditions",
-    "terms": [
-      "No minimum contract. Plans are billed monthly and you can cancel anytime; cancellation takes effect at the end of the current billing month.",
-      "No undated cheque or security cheque required.",
-      "Optional: pay 12 months in advance and get 5% off.",
-      "Bonus credits (Pro: 900/month for the first 3 months, Premium: 2,000/month for the first 6 months) are added only while the plan is active.",
-      "The client must hold a valid Real Estate Brokerage Trade License, ORN, BRN and Trakheesi permit (DLD) throughout the term.",
-      "Credits are deducted per listing based on community, sale/rent and price band. Unused monthly credits expire at the end of each cycle.",
-      "All prices exclude 5% VAT."
-    ],
-    "footer": "AED 1 per credit · billed monthly · no contract, cancel anytime.",
-    "plans": {
-      "starter": {
-        "name": "Starter",
-        "for": "Small brokerages & individual agents"
-      },
-      "pro": {
-        "name": "Pro",
-        "for": "Growing agencies"
-      },
-      "premium": {
-        "name": "Premium",
-        "for": "Large agencies & developers"
-      }
-    }
+    "footer": "AED {rate} per credit · billed monthly · no contract, cancel anytime.",
+    "unavailable": "Packages could not be loaded right now. Please try again in a moment."
   },
   projectsPage: {
     "badge": "New launches & off-plan",

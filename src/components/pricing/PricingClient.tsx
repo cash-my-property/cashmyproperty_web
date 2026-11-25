@@ -1,43 +1,48 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Gift, ShieldCheck, Sparkles } from "lucide-react";
+import { Check, Gift, PackageX, ShieldCheck, Sparkles } from "lucide-react";
 import Dirham from "@/components/Dirham";
 import { useDictionary } from "@/components/DictionaryProvider";
 import { safeExternalUrl } from "@/utils/safeUrl";
+import type { PublicPackageCard, PublicPackages } from "@/services/connectPublicService";
 
 /** "Get started" → CMP Connect onboarding (env: NEXT_PUBLIC_CONNECT_ONBOARDING_URL, build time pe inline). Na ho to Contact page. */
 const ONBOARDING_URL = safeExternalUrl(process.env.NEXT_PUBLIC_CONNECT_ONBOARDING_URL);
 
-/** Listing credit packages (CMP_Credit_Packages). AED 1 / credit, monthly, optional yearly prepay −5%, prices excl. 5% VAT. */
-const PRICE_PER_CREDIT = 1;
-const MONTHS = 12;
-const UPFRONT_DISCOUNT = 0.05;
-const VAT = 0.05;
-
-type PlanKey = "starter" | "pro" | "premium";
-const PLANS: { key: PlanKey; credits: number; bonus: number; bonusMonths: number; featured?: boolean }[] = [
-  { key: "starter", credits: 5000, bonus: 0, bonusMonths: 0 },
-  { key: "pro", credits: 7500, bonus: 900, bonusMonths: 3, featured: true },
-  { key: "premium", credits: 10000, bonus: 2000, bonusMonths: 6 },
-];
-
 const numFmt = (n: number) => Math.round(n).toLocaleString("en-US");
+const fmtRate = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
 /** Dirham symbol + amount (LTR, RTL page mein bhi) */
-function Money({ value, className = "" }: { value: number; className?: string }) {
+function Money({ value, className = "", decimals = false }: { value: number; className?: string; decimals?: boolean }) {
   return (
     <span className={`inline-flex items-baseline gap-1 tabular-nums ${className}`} dir="ltr">
-      <Dirham /> {numFmt(value)}
+      <Dirham /> {decimals ? value.toFixed(2) : numFmt(value)}
     </span>
   );
 }
 
-export default function PricingClient() {
+/**
+ * Listing credit packages — sab GET /packages se (qeemat, credits, VAT, bonus, yearly bachat, terms server banata hai;
+ * yahan koi hisaab / static plan nahi). API na mile to saaf message, gadhe hue numbers nahi.
+ */
+export default function PricingClient({ packages }: { packages: PublicPackages | null }) {
   const { dict, locale } = useDictionary();
   const t = dict.pricingPage;
   const [mode, setMode] = useState<"monthly" | "yearly">("monthly");
-  const k = mode === "yearly" ? 1 - UPFRONT_DISCOUNT : 1;
+
+  const hasYearly = !!packages?.yearly.length;
+  const cards: PublicPackageCard[] = (mode === "yearly" && hasYearly ? packages?.yearly : packages?.monthly) || [];
+  const rate = packages?.rates?.aedPerCredit;
+  // Toggle pe "(−5%)" — yearly plans ki asal bachat se (sab barabar hon to wahi, warna sab se zyada)
+  const yearlyPct = Math.max(0, ...(packages?.yearly || []).map((c) => c.comparison?.savingPct || 0));
+  const withRate = (s: string) => (rate != null ? s.replace("{rate}", fmtRate(rate)) : "");
+  const ctaHref = (key: string) => {
+    if (!ONBOARDING_URL) return `/${locale}/contact`;
+    const u = new URL(ONBOARDING_URL);
+    u.searchParams.set("plan", key); // backend: links plan `key` par (jaise pro-yearly)
+    return u.toString();
+  };
 
   return (
     <main className="flex-1 bg-[#F4F5F7] dark:bg-[#091711] min-h-screen pt-28 sm:pt-32 pb-20 transition-colors">
@@ -48,126 +53,150 @@ export default function PricingClient() {
             <ShieldCheck className="w-3.5 h-3.5" /> {t.tag}
           </span>
           <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1A3626] dark:text-white">{t.title}</h1>
-          <p className="mt-3 text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">{t.subtitle}</p>
+          {rate != null && <p className="mt-3 text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">{withRate(t.subtitle)}</p>}
 
-          <div role="tablist" className="mt-7 inline-flex gap-1 p-1 rounded-2xl bg-white dark:bg-[#102418] border border-gray-200 dark:border-[#1A3626] shadow-sm">
-            {(["monthly", "yearly"] as const).map((m) => (
-              <button
-                key={m}
-                type="button"
-                role="tab"
-                aria-selected={mode === m}
-                onClick={() => setMode(m)}
-                className={`px-4 sm:px-5 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer ${
-                  mode === m
-                    ? "bg-[#1A3626] text-white dark:bg-[#5CD284] dark:text-[#0A1C12] shadow"
-                    : "text-gray-600 dark:text-gray-300 hover:text-[#1A3626] dark:hover:text-[#5CD284]"
-                }`}
-              >
-                {m === "monthly" ? t.monthly : t.yearly}
-              </button>
-            ))}
-          </div>
+          {hasYearly && (
+            <div role="tablist" className="mt-7 inline-flex gap-1 p-1 rounded-2xl bg-white dark:bg-[#102418] border border-gray-200 dark:border-[#1A3626] shadow-sm">
+              {(["monthly", "yearly"] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === m}
+                  onClick={() => setMode(m)}
+                  className={`px-4 sm:px-5 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+                    mode === m
+                      ? "bg-[#1A3626] text-white dark:bg-[#5CD284] dark:text-[#0A1C12] shadow"
+                      : "text-gray-600 dark:text-gray-300 hover:text-[#1A3626] dark:hover:text-[#5CD284]"
+                  }`}
+                >
+                  {m === "monthly" ? t.monthly : yearlyPct ? t.yearly.replace("{pct}", fmtRate(yearlyPct)) : t.yearly.replace(/\s*\(.*\)$/, "")}
+                </button>
+              ))}
+            </div>
+          )}
         </header>
 
-        {/* Plans */}
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
-          {PLANS.map((p) => {
-            const plan = t.plans[p.key];
-            const monthly = p.credits * PRICE_PER_CREDIT;
-            const yearTotal = monthly * MONTHS;
-            const totalCredits = p.credits * MONTHS + p.bonus * p.bonusMonths;
-            const effective = (yearTotal / totalCredits) * k;
-            return (
-              <article
-                key={p.key}
-                className={`relative flex flex-col rounded-3xl p-7 border transition-shadow ${
-                  p.featured
-                    ? "bg-[#1A3626] text-white border-[#c9a14b] shadow-2xl shadow-[#1A3626]/30 lg:-translate-y-3"
-                    : "bg-white dark:bg-[#102418] text-gray-900 dark:text-white border-gray-100 dark:border-[#1A3626] shadow-sm hover:shadow-lg"
-                }`}
-              >
-                {p.featured && (
-                  <span className="absolute -top-3.5 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-[#c9a14b] text-[#1A3626] text-xs font-extrabold whitespace-nowrap shadow">
-                    <Sparkles className="w-3.5 h-3.5" /> {t.mostPopular}
+        {!cards.length ? (
+          <div className="max-w-lg mx-auto flex flex-col items-center gap-3 text-center bg-white dark:bg-[#102418] rounded-3xl border border-gray-100 dark:border-[#1A3626] p-10" role="status">
+            <PackageX className="w-10 h-10 text-gray-300" />
+            <p className="text-sm font-semibold text-gray-700 dark:text-gray-200">{t.unavailable}</p>
+          </div>
+        ) : (
+          <section className={`grid grid-cols-1 gap-6 lg:gap-7 items-stretch ${cards.length >= 3 ? "lg:grid-cols-3" : cards.length === 2 ? "md:grid-cols-2 max-w-4xl mx-auto" : "max-w-md mx-auto"}`}>
+            {cards.map((p) => {
+              const pr = p.pricing;
+              const yearly = p.billingPeriod === "YEARLY";
+              const muted = p.featured ? "text-white/70" : "text-gray-500 dark:text-gray-400";
+              const bonusTotal = pr.credits.bonusPerMonth * pr.credits.bonusMonths;
+              const rows: [string, React.ReactNode][] = [
+                [t.monthlyCredits, numFmt(pr.credits.perMonth)],
+                [t.bonusCredits, bonusTotal ? t.bonusValue.replace("{credits}", numFmt(pr.credits.bonusPerMonth)).replace("{months}", String(pr.credits.bonusMonths)) : "—"],
+                [t.contract, t.contractValue],
+                [t.totalCredits, numFmt(pr.credits.firstYear)],
+                ...(rate != null ? [[t.pricePerCredit, <Money key="ppc" value={rate} decimals={!Number.isInteger(rate)} />] as [string, React.ReactNode]] : []),
+                [t.totalInclVat, <Money key="vat" value={pr.year.total} />],
+              ];
+              return (
+                <article
+                  key={p.id}
+                  className={`relative flex flex-col rounded-3xl p-7 border transition-shadow ${
+                    p.featured
+                      ? "bg-[#1A3626] text-white border-[#c9a14b] shadow-2xl shadow-[#1A3626]/30 lg:-translate-y-3"
+                      : "bg-white dark:bg-[#102418] text-gray-900 dark:text-white border-gray-100 dark:border-[#1A3626] shadow-sm hover:shadow-lg"
+                  }`}
+                >
+                  {p.featured && p.badgeText && (
+                    <span className="absolute -top-3.5 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-[#c9a14b] text-[#1A3626] text-xs font-extrabold whitespace-nowrap shadow">
+                      <Sparkles className="w-3.5 h-3.5" /> {p.badgeText}
+                    </span>
+                  )}
+                  <p className={`text-sm font-extrabold uppercase tracking-[0.12em] ${p.featured ? "text-[#c9a14b]" : "text-[#1A3626] dark:text-[#5CD284]"}`}>{p.name}</p>
+                  {p.audience && <p className={`mt-1 text-sm ${muted}`}>{p.audience}</p>}
+
+                  <div className="mt-6 flex items-baseline gap-2 flex-wrap">
+                    <Money value={pr.price.net} className="text-4xl font-extrabold tracking-tight" />
+                    <span className={`text-sm font-medium ${muted}`}>{yearly ? t.perYear : t.perMonth}</span>
+                  </div>
+                  <p className={`mt-1 text-xs ${muted}`}>
+                    {yearly && p.comparison ? (
+                      <>
+                        {t.yearlyNote.split("{amount}")[0].replace("{pct}", fmtRate(p.comparison.savingPct || 0))}
+                        <Money value={p.comparison.twelveMonths} />
+                        {t.yearlyNote.split("{amount}")[1]}
+                      </>
+                    ) : t.billedMonthly}
+                  </p>
+
+                  {bonusTotal > 0 && (
+                    <p className={`mt-4 inline-flex self-start items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold ${p.featured ? "bg-[#5CD284]/20 text-[#5CD284]" : "bg-[#5CD284]/12 text-[#1A3626] dark:text-[#5CD284]"}`}>
+                      <Gift className="w-3.5 h-3.5" /> +{numFmt(bonusTotal)} {t.bonusCredits.toLowerCase()}
+                    </p>
+                  )}
+
+                  {!!p.highlights?.length && (
+                    <ul className="mt-5 flex flex-col gap-2 text-sm">
+                      {p.highlights.map((h, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <Check className={`w-4 h-4 mt-0.5 shrink-0 ${p.featured ? "text-[#5CD284]" : "text-[#1A3626] dark:text-[#5CD284]"}`} strokeWidth={3} /> {h}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <ul className={`mt-6 divide-y text-sm ${p.featured ? "divide-white/10 border-t border-white/10" : "divide-gray-100 dark:divide-[#1A3626] border-t border-gray-100 dark:border-[#1A3626]"}`}>
+                    {rows.map(([label, value]) => (
+                      <li key={label} className="flex items-center justify-between gap-3 py-3">
+                        <span className={muted}>{label}</span>
+                        <span className="font-semibold text-end">{value}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto pt-6">
+                    {pr.effectivePerCredit != null && (
+                      <>
+                        <p className={`text-xs ${muted}`}>{t.effective}</p>
+                        <p className="mt-0.5 text-2xl font-extrabold">
+                          <Money value={pr.effectivePerCredit} decimals />
+                        </p>
+                      </>
+                    )}
+                    <a
+                      href={ctaHref(p.key)}
+                      className={`mt-5 w-full py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all ${
+                        p.featured
+                          ? "bg-[#5CD284] text-[#0A1C12] hover:bg-[#4cb870]"
+                          : "bg-[#1A3626] text-white hover:bg-[#12261b] dark:bg-[#5CD284] dark:text-[#0A1C12] dark:hover:bg-[#4cb870]"
+                      }`}
+                    >
+                      {t.cta}
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </section>
+        )}
+
+        {/* Terms — admin settings (packageTerms) se */}
+        {!!packages?.terms.length && (
+          <section className="mt-16 max-w-4xl mx-auto">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#1A3626] dark:text-white mb-4">{t.termsTitle}</h2>
+            <ol className="bg-white dark:bg-[#102418] rounded-3xl border border-gray-100 dark:border-[#1A3626] p-6 sm:p-7 flex flex-col gap-3.5">
+              {packages.terms.map((term, i) => (
+                <li key={i} className="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-200 leading-relaxed">
+                  <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-[#5CD284]/15 text-[#1A3626] dark:text-[#5CD284] flex items-center justify-center">
+                    <Check className="w-3 h-3" strokeWidth={3} />
                   </span>
-                )}
-                <p className={`text-sm font-extrabold uppercase tracking-[0.12em] ${p.featured ? "text-[#c9a14b]" : "text-[#1A3626] dark:text-[#5CD284]"}`}>{plan.name}</p>
-                <p className={`mt-1 text-sm ${p.featured ? "text-white/70" : "text-gray-500 dark:text-gray-400"}`}>{plan.for}</p>
+                  {term}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
-                <div className="mt-6 flex items-baseline gap-2 flex-wrap">
-                  <Money value={mode === "yearly" ? yearTotal * k : monthly} className="text-4xl font-extrabold tracking-tight" />
-                  <span className={`text-sm font-medium ${p.featured ? "text-white/70" : "text-gray-500 dark:text-gray-400"}`}>{mode === "yearly" ? t.perYear : t.perMonth}</span>
-                </div>
-                <p className={`mt-1 text-xs ${p.featured ? "text-white/70" : "text-gray-500 dark:text-gray-400"}`}>
-                  {mode === "yearly" ? (
-                    <>
-                      {t.yearlyNote.split("{amount}")[0]}
-                      <Money value={yearTotal} />
-                      {t.yearlyNote.split("{amount}")[1]}
-                    </>
-                  ) : t.billedMonthly}
-                </p>
-
-                {p.bonus > 0 && (
-                  <p className={`mt-4 inline-flex self-start items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold ${p.featured ? "bg-[#5CD284]/20 text-[#5CD284]" : "bg-[#5CD284]/12 text-[#1A3626] dark:text-[#5CD284]"}`}>
-                    <Gift className="w-3.5 h-3.5" /> +{numFmt(p.bonus * p.bonusMonths)} {t.bonusCredits.toLowerCase()}
-                  </p>
-                )}
-
-                <ul className={`mt-6 divide-y text-sm ${p.featured ? "divide-white/10 border-t border-white/10" : "divide-gray-100 dark:divide-[#1A3626] border-t border-gray-100 dark:border-[#1A3626]"}`}>
-                  {([
-                    [t.monthlyCredits, numFmt(p.credits)],
-                    [t.bonusCredits, p.bonus ? t.bonusValue.replace("{credits}", numFmt(p.bonus)).replace("{months}", String(p.bonusMonths)) : "—"],
-                    [t.contract, t.contractValue],
-                    [t.totalCredits, numFmt(totalCredits)],
-                    [t.pricePerCredit, <Money key="ppc" value={PRICE_PER_CREDIT} />],
-                    [t.totalInclVat, <Money key="vat" value={yearTotal * k * (1 + VAT)} />],
-                  ] as [string, React.ReactNode][]).map(([label, value]) => (
-                    <li key={label} className="flex items-center justify-between gap-3 py-3">
-                      <span className={p.featured ? "text-white/70" : "text-gray-500 dark:text-gray-400"}>{label}</span>
-                      <span className="font-semibold text-end">{value}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-auto pt-6">
-                  <p className={`text-xs ${p.featured ? "text-white/70" : "text-gray-500 dark:text-gray-400"}`}>{t.effective}</p>
-                  <p className="mt-0.5 text-2xl font-extrabold tabular-nums" dir="ltr">
-                    <span className="inline-flex items-baseline gap-1"><Dirham /> {effective.toFixed(2)}</span>
-                  </p>
-                  <a
-                    href={ONBOARDING_URL || `/${locale}/contact`}
-                    className={`mt-5 w-full py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all ${
-                      p.featured
-                        ? "bg-[#5CD284] text-[#0A1C12] hover:bg-[#4cb870]"
-                        : "bg-[#1A3626] text-white hover:bg-[#12261b] dark:bg-[#5CD284] dark:text-[#0A1C12] dark:hover:bg-[#4cb870]"
-                    }`}
-                  >
-                    {t.cta}
-                  </a>
-                </div>
-              </article>
-            );
-          })}
-        </section>
-
-        {/* Terms */}
-        <section className="mt-16 max-w-4xl mx-auto">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#1A3626] dark:text-white mb-4">{t.termsTitle}</h2>
-          <ol className="bg-white dark:bg-[#102418] rounded-3xl border border-gray-100 dark:border-[#1A3626] p-6 sm:p-7 flex flex-col gap-3.5">
-            {t.terms.map((term: string, i: number) => (
-              <li key={i} className="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-200 leading-relaxed">
-                <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-[#5CD284]/15 text-[#1A3626] dark:text-[#5CD284] flex items-center justify-center">
-                  <Check className="w-3 h-3" strokeWidth={3} />
-                </span>
-                {term}
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <p className="mt-10 text-center text-xs text-gray-500 dark:text-gray-400">{t.footer}</p>
+        {rate != null && <p className="mt-10 text-center text-xs text-gray-500 dark:text-gray-400">{withRate(t.footer)}</p>}
       </div>
     </main>
   );
