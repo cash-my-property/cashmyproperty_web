@@ -190,6 +190,14 @@ export default function Navbar() {
                 >
                   {dict?.navbar?.links?.find((l: any) => l.href === '/agents' || l.href === '/sellers')?.title || "Find Agents"}
                 </Link>
+                <Link
+                  href={`/${locale}/pricing`}
+                  className={`hover:text-[#5CD284] dark:hover:text-[#5CD284] transition-colors whitespace-nowrap py-1 ${
+                    pathname.includes('/pricing') ? 'text-[#5CD284] dark:text-[#5CD284] font-bold' : ''
+                  }`}
+                >
+                  {dict?.pricingPage?.nav || "Pricing"}
+                </Link>
               </nav>
             ) : showRealtimeNav ? (
               <nav className="flex items-center gap-6 lg:gap-8 xl:gap-9 text-[14px] lg:text-[15px] font-semibold text-gray-700 dark:text-gray-200">
@@ -232,6 +240,14 @@ export default function Navbar() {
                   }`}
                 >
                   {dict?.navbar?.links?.find((l: any) => l.href === '/agents' || l.href === '/sellers')?.title || "Find Agents"}
+                </Link>
+                <Link
+                  href={`/${locale}/pricing`}
+                  className={`hover:text-[#5CD284] dark:hover:text-[#5CD284] transition-colors whitespace-nowrap py-1 ${
+                    pathname.includes('/pricing') ? 'text-[#5CD284] dark:text-[#5CD284] font-bold' : ''
+                  }`}
+                >
+                  {dict?.pricingPage?.nav || "Pricing"}
                 </Link>
               </nav>
             ) : (
@@ -636,6 +652,15 @@ export default function Navbar() {
                   >
                     {dict?.navbar?.links?.find((l: any) => l.href === '/agents')?.title || "Find Agents"}
                   </Link>
+                  <Link
+                    href={`/${locale}/pricing`}
+                    className={`hover:text-[#5CD284] dark:hover:text-[#5CD284] transition-colors whitespace-nowrap py-1 ${
+                      pathname.includes('/pricing') ? 'text-[#5CD284] dark:text-[#5CD284] font-bold' : ''
+                    }`}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {dict?.pricingPage?.nav || "Pricing"}
+                  </Link>
                 </>
               ) : showRealtimeNav ? (
                 <>
@@ -683,6 +708,15 @@ export default function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {dict?.navbar?.links?.find((l: any) => l.href === '/agents')?.title || "Find Agents"}
+                  </Link>
+                  <Link
+                    href={`/${locale}/pricing`}
+                    className={`hover:text-[#5CD284] dark:hover:text-[#5CD284] transition-colors whitespace-nowrap py-1 ${
+                      pathname.includes('/pricing') ? 'text-[#5CD284] dark:text-[#5CD284] font-bold' : ''
+                    }`}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {dict?.pricingPage?.nav || "Pricing"}
                   </Link>
                 </>
               ) : (

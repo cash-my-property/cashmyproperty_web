@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/guide',
     '/listings',
     '/projects',
+    '/pricing',
     ...(features.realTimeOffers ? ['/auctions'] : []),
     '/agents',
     '/agencies',
