@@ -1,35 +1,50 @@
 "use client";
 
-import { Crown, Gem, Star, Zap } from "lucide-react";
+import { Sparkles, Zap } from "lucide-react";
 import { useDictionary } from "@/components/DictionaryProvider";
 import type { ListingPlacement } from "@/services/connectPublicService";
 
 /**
- * Paid placement badge (backend `placement` on every listing card + detail):
- * SPOTLIGHT (weekly community auction winner) › PREMIUM › FEATURED › BOOST (Smart Boost). null → kuch nahi.
+ * Paid placements — PF jaisa (backend 3e0720f): `placements[]` = saare active tiers (oonchi pehle), khaali = standard.
+ * Do alag jagah, har jagah sirf EK:
+ *   1. Image pill (upar-left): SPOTLIGHT → "Spotlight", warna BOOST → "Boosted"
+ *   2. Tier label (card body upar-right, chhota muted): PREMIUM → "Premium", warna FEATURED → "Featured"
+ * Is liye Spotlight + Premium ek saath dikh sakte hain.
  */
-const STYLES: Record<ListingPlacement, { cls: string; Icon: typeof Crown }> = {
-  SPOTLIGHT: { cls: "bg-gradient-to-r from-[#c9a14b] to-[#e8c977] text-[#1A3626] border-[#f3dc9b]/60", Icon: Crown },
-  PREMIUM: { cls: "bg-[#1A3626]/90 text-[#e8c977] border-[#c9a14b]/50", Icon: Gem },
-  FEATURED: { cls: "bg-[#5CD284] text-[#0A1C12] border-white/30", Icon: Star },
-  BOOST: { cls: "bg-white/90 text-[#1A3626] border-white/60", Icon: Zap },
-};
+const ALL: ListingPlacement[] = ["SPOTLIGHT", "PREMIUM", "FEATURED", "BOOST"];
 
-export const isPlacement = (v: unknown): v is ListingPlacement => typeof v === "string" && v in STYLES;
+// Naya `placements[]`; purane response mein sirf `placement` (sab se oonchi) — us se kaam chala lo
+export function placementsOf(item: { placements?: unknown; placement?: unknown } | null | undefined): ListingPlacement[] {
+  const raw = Array.isArray(item?.placements) ? item.placements : item?.placement ? [item.placement] : [];
+  return raw.filter((p): p is ListingPlacement => ALL.includes(p as ListingPlacement));
+}
 
-export default function PlacementBadge({ placement, size = "sm" }: { placement?: string | null; size?: "sm" | "md" }) {
+const label = (dict: { placementBadges?: Record<string, string> }, p: ListingPlacement) =>
+  (dict.placementBadges as Record<string, string> | undefined)?.[p] || p;
+
+/** Image ke upar wala pill — Spotlight (ink) ya Boosted (white); dono na hon to null */
+export function PlacementImagePill({ placements }: { placements: ListingPlacement[] }) {
   const { dict } = useDictionary();
-  if (!isPlacement(placement)) return null;
-  const { cls, Icon } = STYLES[placement];
-  const label = (dict.placementBadges as Record<string, string>)[placement] || placement;
+  const p = placements.includes("SPOTLIGHT") ? "SPOTLIGHT" : placements.includes("BOOST") ? "BOOST" : null;
+  if (!p) return null;
+  const spot = p === "SPOTLIGHT";
+  const Icon = spot ? Sparkles : Zap;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border font-extrabold uppercase tracking-wider shadow-sm backdrop-blur-md whitespace-nowrap ${cls} ${
-        size === "md" ? "px-3 py-1 text-[11px]" : "px-2.5 py-1 text-[10px]"
+      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold leading-none whitespace-nowrap shadow-sm border ${
+        spot ? "bg-[#182331] text-white border-white/15" : "bg-white/90 text-[#182331] border-black/5 backdrop-blur-md"
       }`}
     >
-      <Icon className={size === "md" ? "w-3.5 h-3.5" : "w-3 h-3"} strokeWidth={2.5} />
-      {label}
+      <Icon className="w-3 h-3" strokeWidth={2.5} fill={spot ? "currentColor" : "none"} />
+      {label(dict, p)}
     </span>
   );
+}
+
+/** Card body ka tier label — Premium ya Featured (chhota muted text); dono na hon to null */
+export function PlacementTierLabel({ placements, className = "" }: { placements: ListingPlacement[]; className?: string }) {
+  const { dict } = useDictionary();
+  const p = placements.includes("PREMIUM") ? "PREMIUM" : placements.includes("FEATURED") ? "FEATURED" : null;
+  if (!p) return null;
+  return <span className={`text-[11px] font-semibold text-[#718095] dark:text-gray-400 ${className}`}>{label(dict, p)}</span>;
 }

@@ -45,7 +45,7 @@ import dynamic from "next/dynamic";
 import Dirham from "@/components/Dirham";
 import PropertyRegulatoryInfo from "@/components/listings/PropertyRegulatoryInfo";
 import PropertyGallery from "@/components/listings/PropertyGallery";
-import PlacementBadge from "@/components/listings/PlacementBadge";
+import { PlacementImagePill, PlacementTierLabel, placementsOf } from "@/components/listings/PlacementBadge";
 import PropertyBreadcrumb from "@/components/listings/PropertyBreadcrumb";
 
 const PropertyMapCard = dynamic(() => import("@/components/listings/PropertyMapCard"), {
@@ -381,7 +381,17 @@ export default function PropertyDetailClient({ id, initialData, locale }: Proper
           <PropertyGallery
             images={images}
             title={title}
-            overlay={propertyInfo?.placement ? <PlacementBadge placement={propertyInfo.placement} size="md" /> : undefined}
+            overlay={placementsOf(propertyInfo).length ? (
+              <>
+                {/* Card jaisa: Spotlight / Boosted pill + tier (Premium / Featured) — photo par padhne layak safed pill mein */}
+                <PlacementImagePill placements={placementsOf(propertyInfo)} />
+                {(placementsOf(propertyInfo).includes("PREMIUM") || placementsOf(propertyInfo).includes("FEATURED")) && (
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md border border-black/5 shadow-sm">
+                    <PlacementTierLabel placements={placementsOf(propertyInfo)} />
+                  </span>
+                )}
+              </>
+            ) : undefined}
           />
 
           {/* Title, Actions & Pricing Header Card */}

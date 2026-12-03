@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Bed, Bath, Square, MapPin, Clock, Heart } from "lucide-react";
 import Dirham from "@/components/Dirham";
 import RtoStatusBadge from "@/components/listings/RtoStatusBadge";
-import PlacementBadge from "@/components/listings/PlacementBadge";
+import { PlacementImagePill, PlacementTierLabel, placementsOf } from "@/components/listings/PlacementBadge";
 import PropertyCardImageCarousel from "@/components/listings/PropertyCardImageCarousel";
 import PropertySellerCardStrip from "@/components/listings/PropertySellerCardStrip";
 import { extractPropertyImages } from "@/utils/imageUrl";
@@ -140,17 +140,22 @@ export default function PropertyGridCard({
     </button>
   );
 
+  // PF jaisa: image par sirf Spotlight / Boosted pill; website par sab LIVE hain → LIVE status pill nahi (koi aur status ho to dikhao)
+  const placements = placementsOf(item);
+  const hasImagePill = placements.includes("SPOTLIGHT") || placements.includes("BOOST");
+  const showStatus = !!item.status && String(item.status).toUpperCase() !== "LIVE";
   const badgeElement = isAuctionItem ? (
     <RtoStatusBadge status={item.status} />
-  ) : (
-    <div className="flex flex-wrap items-center gap-1.5">
-      {/* Paid placement (Spotlight / Premium / Featured / Boosted) pehle, phir status */}
-      <PlacementBadge placement={item.placement} />
-      <div className="bg-[#1A3626]/85 backdrop-blur-md text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm border border-white/10">
-        {item.status || pc?.active || "Active"}
-      </div>
+  ) : hasImagePill || showStatus ? (
+    <div className="flex flex-col items-start gap-1.5">
+      <PlacementImagePill placements={placements} />
+      {showStatus && (
+        <div className="bg-[#1A3626]/85 backdrop-blur-md text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm border border-white/10">
+          {item.status}
+        </div>
+      )}
     </div>
-  );
+  ) : null;
 
   return (
     <Link
@@ -167,6 +172,12 @@ export default function PropertyGridCard({
       />
 
       <div className="p-4 pt-5 flex flex-col flex-1">
+        {/* Tier label (Premium / Featured) — price ke upar, chhota muted (PF jaisa) */}
+        {!isAuctionItem && (placements.includes("PREMIUM") || placements.includes("FEATURED")) && (
+          <div className="flex justify-end -mt-1 mb-1">
+            <PlacementTierLabel placements={placements} />
+          </div>
+        )}
         <div className="flex items-start justify-between gap-3 mb-2">
           <h3 className="font-bold text-[19px] text-gray-900 dark:text-white leading-tight line-clamp-1 group-hover:text-[#5CD284] transition-colors">
             {title}
