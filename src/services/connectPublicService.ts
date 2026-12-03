@@ -2,29 +2,6 @@ import api, { PUBLIC_API_PREFIX } from "@/lib/api";
 
 export type ListingPlacement = "SPOTLIGHT" | "PREMIUM" | "FEATURED" | "BOOST";
 
-/** Messages — buyer ↔ listing ka agent (backend 4464a74) */
-export interface ConversationMessage { id: string; by: "BUYER" | "AGENT"; text: string; at: string; read: boolean }
-export interface ConversationListing { id: string; ref: string; title: string; status?: string | null; cover?: string | null; price?: number | null; purpose?: string | null }
-export interface ConversationAgent { id: string; name: string; avatarUrl?: string | null }
-export interface ConversationSummary {
-  id: string;
-  status: "OPEN" | "CLOSED";
-  listing: ConversationListing;
-  agent: ConversationAgent | null;
-  lastMessage?: { text: string; by: "BUYER" | "AGENT"; at: string } | null;
-  unread: number;
-  messagesCount: number;
-  updatedAt: string;
-}
-export interface ConversationDetail {
-  id: string;
-  status: "OPEN" | "CLOSED";
-  listing: ConversationListing;
-  agent: ConversationAgent | null;
-  messages: ConversationMessage[];
-  pagination: PublicPagination;
-}
-
 export interface PublicListingCard {
   id: string;
   ref: string;
@@ -488,24 +465,6 @@ export const connectPublicService = {
   // 25. Agent page
   async getAgent(id: string): Promise<PublicAgent> {
     const res = await api.get(`${PUBLIC_API_PREFIX}/agents/${id}`);
-    return res.data?.data;
-  },
-
-  // Messages (buyer account) — listing page "Message agent" + dashboard inbox
-  async sendListingMessage(ref: string, text: string): Promise<{ conversationId: string; message: ConversationMessage; status: string }> {
-    const res = await api.post(`${PUBLIC_API_PREFIX}/listings/${encodeURIComponent(ref)}/messages`, { text });
-    return res.data?.data;
-  },
-  async getConversations(params: { page?: number; limit?: number } = {}): Promise<{ data: ConversationSummary[]; unread: number; pagination: PublicPagination }> {
-    const res = await api.get(`${PUBLIC_API_PREFIX}/me/conversations`, { params: clean(params) });
-    return res.data;
-  },
-  async getConversation(id: string, params: { page?: number; limit?: number } = {}): Promise<ConversationDetail> {
-    const res = await api.get(`${PUBLIC_API_PREFIX}/me/conversations/${encodeURIComponent(id)}`, { params: clean(params) });
-    return res.data?.data;
-  },
-  async replyConversation(id: string, text: string): Promise<{ conversationId: string; message: ConversationMessage; status: string }> {
-    const res = await api.post(`${PUBLIC_API_PREFIX}/me/conversations/${encodeURIComponent(id)}/messages`, { text });
     return res.data?.data;
   },
 
