@@ -2033,8 +2033,8 @@ export const content = {
     "PREMIUM": "Premium",
     "FEATURED": "Featured",
     "BOOST": "Boosted",
-    "stripTitle": "Featured in {location}",
-    "stripSpotlight": "Spotlight this week",
+    "stripTitle": "Spotlight & featured in {location}",
+    "stripTitleAll": "Spotlight & featured",
     "viewAll": "View all"
   },
   pricingPage: {

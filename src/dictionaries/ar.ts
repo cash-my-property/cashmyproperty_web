@@ -2035,8 +2035,8 @@ export const content = {
     "PREMIUM": "بريميوم",
     "FEATURED": "مميّز",
     "BOOST": "معزّز",
-    "stripTitle": "مميّزة في {location}",
-    "stripSpotlight": "تحت الأضواء هذا الأسبوع",
+    "stripTitle": "عقارات مميّزة في {location}",
+    "stripTitleAll": "عقارات مميّزة",
     "viewAll": "عرض الكل"
   },
   pricingPage: {
