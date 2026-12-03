@@ -62,7 +62,8 @@ export function notificationHref(n: PublicNotification, locale: string): string 
     || (n.data?.auctionId ? `/real-time-offers/${n.data.auctionId}` : undefined)
     || (n.data?.listingRef ? `/listings/${n.data.listingRef}` : undefined);
   if (!path || !path.startsWith('/') || path.startsWith('//')) return undefined;
-  const mapped = path.replace(/^\/real-time-offers\//, '/auctions/');
+  // Backend paths → is website ke routes (agent reply ka link /account/messages/:id hota hai)
+  const mapped = path.replace(/^\/real-time-offers\//, '/auctions/').replace(/^\/account\/messages(\/|$)/, '/dashboard/messages$1');
   return /^\/(en|ar)(\/|$)/.test(mapped) ? mapped : `/${locale}${mapped}`;
 }
 

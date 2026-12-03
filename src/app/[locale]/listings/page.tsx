@@ -10,6 +10,7 @@ import Dirham from "@/components/Dirham";
 import HeroSearchWidget from "@/components/search/HeroSearchWidget";
 import HeroBackground from "@/components/search/HeroBackground";
 import PropertyGridCard from "@/components/listings/PropertyGridCard";
+import PlacementStrip from "@/components/listings/PlacementStrip";
 import PropertyListCard from "@/components/listings/PropertyListCard";
 import connectPublicService, { PublicListingCard, PublicFilterCounts } from "@/services/connectPublicService";
 
@@ -326,6 +327,14 @@ export default function ListingsPage() {
             </button>
           ))}
         </div>
+
+        {/* Paid placement strip — sirf community/location filter pe (khaali ho to chhup jata hai) */}
+        {(searchParams?.get("location") || searchParams?.get("propertyLocation")) && (
+          <PlacementStrip
+            location={(searchParams?.get("location") || searchParams?.get("propertyLocation")) as string}
+            purpose={(() => { const u = (searchParams?.get("purpose") || searchParams?.get("listingPurpose") || "").toUpperCase(); return u === "BUY" ? "SALE" : u || undefined; })()}
+          />
+        )}
 
         {/* Listings Container */}
         {isLoading ? (

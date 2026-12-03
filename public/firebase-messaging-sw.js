@@ -26,7 +26,7 @@ self.addEventListener('notificationclick', (event) => {
 // Same mapping jo bell list mein hai (SocketContext → notificationHref).
 function toWebPath(url, locale) {
   if (typeof url !== 'string' || !url.startsWith('/') || url.startsWith('//')) return `/${locale}`;
-  const mapped = url.replace(/^\/real-time-offers\//, '/auctions/');
+  const mapped = url.replace(/^\/real-time-offers\//, '/auctions/').replace(/^\/account\/messages(\/|$)/, '/dashboard/messages$1');
   return /^\/(en|ar)(\/|$)/.test(mapped) ? mapped : `/${locale}${mapped}`;
 }
 

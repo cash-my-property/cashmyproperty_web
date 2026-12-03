@@ -115,7 +115,8 @@ export default function PricingClient({ packages }: { packages: PublicPackages |
                   {p.audience && <p className={`mt-1 text-sm ${muted}`}>{p.audience}</p>}
 
                   <div className="mt-6 flex items-baseline gap-2 flex-wrap">
-                    <Money value={pr.price.net} className="text-4xl font-extrabold tracking-tight" />
+                    {/* Jo gaahak asal mein deta hai: VAT-inclusive plan pe total, warna net (VAT alag) */}
+                    <Money value={pr.price.vatIncluded ? pr.price.total : pr.price.net} className="text-4xl font-extrabold tracking-tight" />
                     <span className={`text-sm font-medium ${muted}`}>{yearly ? t.perYear : t.perMonth}</span>
                   </div>
                   <p className={`mt-1 text-xs ${muted}`}>
@@ -126,6 +127,7 @@ export default function PricingClient({ packages }: { packages: PublicPackages |
                         {t.yearlyNote.split("{amount}")[1]}
                       </>
                     ) : t.billedMonthly}
+                    {" · "}{(pr.price.vatIncluded ? t.vatIncluded : t.vatExcluded).replace("{pct}", fmtRate(pr.vatPct))}
                   </p>
 
                   {bonusTotal > 0 && (

@@ -45,6 +45,7 @@ import dynamic from "next/dynamic";
 import Dirham from "@/components/Dirham";
 import PropertyRegulatoryInfo from "@/components/listings/PropertyRegulatoryInfo";
 import PropertyGallery from "@/components/listings/PropertyGallery";
+import PlacementBadge from "@/components/listings/PlacementBadge";
 import PropertyBreadcrumb from "@/components/listings/PropertyBreadcrumb";
 
 const PropertyMapCard = dynamic(() => import("@/components/listings/PropertyMapCard"), {
@@ -377,7 +378,11 @@ export default function PropertyDetailClient({ id, initialData, locale }: Proper
         <div className="lg:col-span-8 flex flex-col gap-8">
           
           {/* Photo gallery (shared with New Project detail) */}
-          <PropertyGallery images={images} title={title} />
+          <PropertyGallery
+            images={images}
+            title={title}
+            overlay={propertyInfo?.placement ? <PlacementBadge placement={propertyInfo.placement} size="md" /> : undefined}
+          />
 
           {/* Title, Actions & Pricing Header Card */}
           <div className="bg-white dark:bg-[#102418] rounded-2xl p-5 sm:p-7 shadow-xl border border-gray-200/80 dark:border-[#1A3626] space-y-6 relative overflow-hidden">

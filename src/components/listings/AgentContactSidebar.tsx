@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, ShieldCheck, Building, Video, Compass, FileText, Loader2, ExternalLink } from "lucide-react";
 import connectPublicService from "@/services/connectPublicService";
+import MessageAgentButton from "@/components/messages/MessageAgentButton";
 
 export function WhatsAppIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
@@ -222,6 +223,9 @@ export default function AgentContactSidebar({
           )}
           <span>Send Email</span>
         </button>
+
+        {/* In-app chat — buyer ↔ listing ka agent (dashboard → Messages mein thread) */}
+        <MessageAgentButton listingRef={listingRef} agentName={agentName} propertyTitle={propertyTitle} />
       </div>
 
       {/* Media Links (Video, Tour, Floorplan) */}

@@ -5,20 +5,35 @@ import { usePathname } from "next/navigation";
 import { useDictionary } from "@/components/DictionaryProvider";
 import { useAuth } from "@/context/AuthContext";
 import { features } from "@/config/features";
-import { LayoutDashboard, Heart, Settings, LogOut, Building, X, UserCheck, Gavel, FileCheck2 } from "lucide-react";
+import { LayoutDashboard, Heart, Settings, LogOut, Building, X, UserCheck, Gavel, FileCheck2, MessageSquare } from "lucide-react";
+import { useEffect, useState } from "react";
+import connectPublicService from "@/services/connectPublicService";
 import Image from "next/image";
 
 export default function Sidebar({ onClose }: { onClose?: () => void }) {
   const { dict, locale } = useDictionary();
-  const { logout, isBroker } = useAuth();
+  const { logout, isBroker, user } = useAuth();
   const content = dict.dashboard.sidebar;
   const pathname = usePathname();
+  // Messages sirf buyer (PUBLIC) account ke — agent account ko backend 403 deta hai
+  const canMessage = !!user && user.accountType !== "AGENT";
+  const [unread, setUnread] = useState(0);
+  useEffect(() => {
+    if (!canMessage) return;
+    let alive = true;
+    const refresh = () => connectPublicService.getConversations({ limit: 1 }).then((r) => { if (alive) setUnread(r?.unread || 0); }).catch(() => {});
+    refresh();
+    // Thread khola (MessagesClient) → badge foran update
+    window.addEventListener("cmp:messages-read", refresh);
+    return () => { alive = false; window.removeEventListener("cmp:messages-read", refresh); };
+  }, [canMessage, pathname]);
 
-  const links = [
+  const links: { name: string; href: string; icon: typeof Heart; badge?: number }[] = [
     { name: content.overview, href: `/${locale}/dashboard`, icon: LayoutDashboard },
     { name: "Listings", href: `/${locale}/listings`, icon: Building },
     { name: "Find Agents", href: `/${locale}/agents`, icon: UserCheck },
     { name: content.favorites || "Saved Properties", href: `/${locale}/dashboard/favorites`, icon: Heart },
+    ...(canMessage ? [{ name: dict.messagesPage.nav, href: `/${locale}/dashboard/messages`, icon: MessageSquare, badge: unread }] : []),
     // Real Time Offer mein sirf agency brokers hissa le sakte hain (backend e26dade)
     ...(isBroker && features.realTimeOffers
       ? [
@@ -70,6 +85,9 @@ export default function Sidebar({ onClose }: { onClose?: () => void }) {
                 }`} />
                 <span className="text-[13px]">{link.name}</span>
               </div>
+              {!!link.badge && (
+                <span className="min-w-5 h-5 px-1.5 rounded-full bg-[#5CD284] text-[#0A1C12] text-[11px] font-extrabold flex items-center justify-center">{link.badge > 99 ? "99+" : link.badge}</span>
+              )}
             </Link>
           );
         })}
