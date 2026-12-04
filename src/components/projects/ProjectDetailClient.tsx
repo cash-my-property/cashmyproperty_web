@@ -9,6 +9,7 @@ import Dirham from "@/components/Dirham";
 import { useDictionary } from "@/components/DictionaryProvider";
 import PropertyMapCard from "@/components/listings/PropertyMapCard";
 import PropertyGallery from "@/components/listings/PropertyGallery";
+import PlacementBadge, { isPlacement } from "@/components/listings/PlacementBadge";
 import { WhatsAppIcon } from "@/components/listings/AgentContactSidebar";
 import { useState } from "react";
 import connectPublicService, { type ProjectContactResult, type PublicProjectDetail } from "@/services/connectPublicService";
@@ -102,8 +103,9 @@ export default function ProjectDetailClient({ project, locale }: { project: Publ
             <PropertyGallery
               images={photos.map(src)}
               title={p.name}
-              overlay={(stageLabel || statusLabel) ? (
+              overlay={(stageLabel || statusLabel || isPlacement(p.placement)) ? (
                 <>
+                  <PlacementBadge placement={p.placement} size="md" />
                   {stageLabel && <span className="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#1A3626]/90 text-white">{stageLabel}</span>}
                   {statusLabel && <span className="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#c9a14b] text-[#1A3626]">{statusLabel}</span>}
                 </>

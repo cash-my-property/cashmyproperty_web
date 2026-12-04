@@ -60,6 +60,8 @@ export interface PublicProjectCard {
   id: string;
   projectRef: string;
   name: string;
+  /** Paid placement (4 Dec): PREMIUM › FEATURED; STANDARD = kuch nahi */
+  placement?: "PREMIUM" | "FEATURED" | "STANDARD" | null;
   community?: string | null;
   emirate?: string | null;
   location?: string | null;
@@ -118,6 +120,8 @@ export interface PublicProjectQuery {
   priceMin?: number | string;
   priceMax?: number | string;
   stage?: string;
+  /** Strips: PREMIUM | FEATURED | PAID (dono) */
+  placement?: "PREMIUM" | "FEATURED" | "PAID";
   sort?: "featured" | "price_asc" | "price_desc" | "handover";
   page?: number;
   limit?: number;

@@ -8,6 +8,7 @@ import { useDictionary } from "@/components/DictionaryProvider";
 import { getOptimizedImageUrl } from "@/utils/imageUrl";
 import { formatPropertyType } from "@/utils/formatters";
 import type { PublicProjectCard } from "@/services/connectPublicService";
+import PlacementBadge from "@/components/listings/PlacementBadge";
 
 /** New Projects card — sirf API ka data (GET /projects). Jo field na ho wo dikhta nahi. */
 export default function ProjectCard({ project, priority = false }: { project: PublicProjectCard; priority?: boolean }) {
@@ -43,6 +44,8 @@ export default function ProjectCard({ project, priority = false }: { project: Pu
           <div className="w-full h-full flex items-center justify-center"><Building2 className="w-10 h-10 text-gray-300" /></div>
         )}
         <div className="absolute top-3 start-3 flex flex-wrap gap-1.5">
+          {/* Paid placement — listing cards jaisa badge (Premium / Featured); STANDARD par kuch nahi */}
+          <PlacementBadge placement={p.placement} />
           {stageLabel && (
             <span className="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#1A3626]/90 text-white backdrop-blur-md">
               {stageLabel}
