@@ -4,11 +4,10 @@ import { useState } from "react";
 import { Check, Gift, PackageX, ShieldCheck, Sparkles } from "lucide-react";
 import Dirham from "@/components/Dirham";
 import { useDictionary } from "@/components/DictionaryProvider";
-import { safeExternalUrl } from "@/utils/safeUrl";
 import type { PublicPackageCard, PublicPackages } from "@/services/connectPublicService";
 
-/** "Get started" → CMP Connect onboarding (env: NEXT_PUBLIC_CONNECT_ONBOARDING_URL, build time pe inline). Na ho to Contact page. */
-const ONBOARDING_URL = safeExternalUrl(process.env.NEXT_PUBLIC_CONNECT_ONBOARDING_URL);
+/** "Get started" → CMP Connect signup/onboarding (hardcoded) */
+const ONBOARDING_URL = "https://staging-connect.cmpdubai.com/onboarding";
 
 const numFmt = (n: number) => Math.round(n).toLocaleString("en-US");
 const fmtRate = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
@@ -27,7 +26,7 @@ function Money({ value, className = "", decimals = false }: { value: number; cla
  * yahan koi hisaab / static plan nahi). API na mile to saaf message, gadhe hue numbers nahi.
  */
 export default function PricingClient({ packages }: { packages: PublicPackages | null }) {
-  const { dict, locale } = useDictionary();
+  const { dict } = useDictionary();
   const t = dict.pricingPage;
   const [mode, setMode] = useState<"monthly" | "yearly">("monthly");
 
@@ -38,7 +37,6 @@ export default function PricingClient({ packages }: { packages: PublicPackages |
   const yearlyPct = Math.max(0, ...(packages?.yearly || []).map((c) => c.comparison?.savingPct || 0));
   const withRate = (s: string) => (rate != null ? s.replace("{rate}", fmtRate(rate)) : "");
   const ctaHref = (key: string) => {
-    if (!ONBOARDING_URL) return `/${locale}/contact`;
     const u = new URL(ONBOARDING_URL);
     u.searchParams.set("plan", key); // backend: links plan `key` par (jaise pro-yearly)
     return u.toString();
