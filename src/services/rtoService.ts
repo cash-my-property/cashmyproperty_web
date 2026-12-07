@@ -17,6 +17,9 @@ export interface RtoCard {
   id: string;
   rtoRef: string;
   title: string;
+  /** 7 Dec (backend 618be7d), listings jaisa: tier PREMIUM | FEATURED | STANDARD; Spotlight sirf placements[] mein. Boost kabhi nahi */
+  placement?: "PREMIUM" | "FEATURED" | "STANDARD" | null;
+  placements?: string[];
   location: string;
   category: string;
   plan: string;

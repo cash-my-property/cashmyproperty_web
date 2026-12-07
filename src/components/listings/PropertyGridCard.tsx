@@ -141,7 +141,11 @@ export default function PropertyGridCard({
   );
 
   const badgeElement = isAuctionItem ? (
-    <RtoStatusBadge status={item.status} />
+    <div className="flex flex-col items-start gap-1.5">
+      {/* Upar-right timer se na takraye, is liye column. Real Time Offer bhi listings jaisa (backend 618be7d): Spotlight + tier badge, phir RTO status */}
+      <ListingPlacementBadges item={item} />
+      <RtoStatusBadge status={item.status} />
+    </div>
   ) : (
     <div className="flex flex-wrap items-center gap-1.5">
       {/* Paid placement (Spotlight / Premium / Featured / Boosted) pehle, phir status */}
