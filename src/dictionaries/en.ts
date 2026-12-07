@@ -71,98 +71,98 @@ export const content = {
   },
   about: {
     hero: {
-      tagline: "Our Story",
-      title: "Vision &\nExcellence.",
-      description: "Transforming the property landscape in Dubai and across the Emirates."
+      "tagline": "Our Story",
+      "title": "Vision &\nExcellence.",
+      "description": "Transforming the property landscape in Dubai and across the Emirates."
     },
     featuresSection: {
-      title: "Experience the next level with our advanced features!",
-      description: "The CMP platform replaces slow negotiations and scattered communications with a structured system where verified users can list properties and receive instant offers.",
-      items: [
+      "title": "Experience the next level with our advanced features!",
+      "description": "Cash My Property brings buyers, tenants and verified real estate professionals together in one transparent marketplace: clear property information, direct contact, and a dedicated platform for agents and developers.",
+      "items": [
         {
-          title: "Exclusive to RERA-Certified Agents",
-          description: "Access is restricted to licensed real estate professionals, ensuring credibility and trustworthy participation."
+          "title": "Verified Listings",
+          "description": "Listings come from companies CMP has verified, and every property page shows its DLD permit number, the agency's ORN and the agent's BRN."
         },
         {
-          title: "Instant Property Offers",
-          description: "Send and receive offers in real-time, enabling transparent price discovery and faster decisions."
+          "title": "Direct Contact, No Middlemen",
+          "description": "Reach the listing agent or developer directly by WhatsApp, call or email, for free."
         },
         {
-          title: "Wide Agent Network",
-          description: "Connect with a growing network of verified agents to maximize listing exposure and deal potential."
+          "title": "New Projects from Developers",
+          "description": "Compare off-plan launches with starting prices, payment plans and handover dates in one place."
         },
         {
-          title: "Secure & Compliant Platform",
-          description: "Built with robust verification standards and compliant with Dubai's real estate regulatory guidelines."
+          "title": "Real Time Offer",
+          "description": "Time-limited offers on selected properties where DLD-registered agency brokers compete live, for transparent price discovery."
         },
         {
-          title: "Instant Alerts & Notifications",
-          description: "Receive real-time alerts for new offers, listing activity, and important updates."
+          "title": "Instant Alerts & Notifications",
+          "description": "Get notified about your saved properties, offers and important updates, on the web and on your phone."
         },
         {
-          title: "Smart Analytics & Price Insights",
-          description: "Leverage real-time market data, historical transaction trends, and competitive price intelligence to make data-driven decisions."
+          "title": "CMP Connect for Professionals",
+          "description": "Agencies and developers manage listings, projects, enquiries and their team on CMP Connect, our dedicated platform."
         }
       ]
     },
     experience: {
-      badge: "SEAMLESS, SECURE & FAST",
-      title: "We deliver the best experience",
-      description: "Cash My Property is Dubai's exclusive platform for RERA-certified agents and licensed real estate professionals. List properties, receive instant offers, and move deals forward faster within a secure, transparent ecosystem. The CMP platform removes manual negotiation, cuts down on delays, and gives agents a structured environment to connect with serious buyers.",
-      cards: [
+      "badge": "SEAMLESS, SECURE & FAST",
+      "title": "We deliver the best experience",
+      "description": "Cash My Property connects buyers and tenants with verified agents, agencies and developers across the UAE. Buyers search, compare and contact for free, while professionals manage their listings and leads on CMP Connect and reach serious buyers. With Real Time Offer, selected properties get a clear, time-bound price discovery between licensed brokers.",
+      "cards": [
         {
-          num: "01",
-          title: "Fast & Transparent Offers",
-          description: "Receive instant property offers and see live market activity immediately."
+          "num": "01",
+          "title": "Clear & Transparent Information",
+          "description": "Real photos, key details and regulatory information on every property, so you know exactly what you are looking at."
         },
         {
-          num: "02",
-          title: "Verified & Secure Portal",
-          description: "Only verified professionals can participate, ensuring trust and credibility."
+          "num": "02",
+          "title": "Verified Professionals",
+          "description": "Only companies verified by CMP can publish, ensuring trust and credibility."
         },
         {
-          num: "03",
-          title: "Professional Support",
-          description: "Dedicated assistance to help users navigate the platform smoothly."
+          "num": "03",
+          "title": "Professional Support",
+          "description": "Dedicated assistance to help buyers and professionals use the platform smoothly."
         }
       ]
     },
     founder: {
-      title: "Meet The Founder",
-      name: "Muhammad Sunain Yousuf",
-      quote: "Cash My Property is not just an application. It is a system designed for RERA-licensed agents only to improve how property deals actually get closed.",
-      missionTitle: "Mission",
-      missionText: "To bring order, trust, and speed to every real estate transaction. By creating a process where demand is clear and decisions move faster.",
-      visionTitle: "Vision",
-      visionText: "To create a marketplace where real estate transactions are done through verified agents, instant offers, and clear demand — not guesswork."
+      "title": "Meet The Founder",
+      "name": "Muhammad Sunain Yousuf",
+      "quote": "Cash My Property is not just an application. It is a system designed to improve how property deals actually get closed.",
+      "missionTitle": "Mission",
+      "missionText": "To bring order, trust, and speed to every real estate transaction. By creating a process where demand is clear and decisions move faster.",
+      "visionTitle": "Vision",
+      "visionText": "To create a marketplace where real estate transactions are done through verified professionals, transparent information, and clear demand — not guesswork."
     },
     cta: {
-      line1: "Say goodbye to uncertain interest.",
-      line2: "Say hello to instant property deals."
+      "line1": "Say goodbye to uncertain interest.",
+      "line2": "Say hello to faster, transparent property deals."
     },
     howItWorks: {
-      title: "How It Works?",
-      description: "The Cash My Property platform simplifies real estate transactions through a structured process designed for verified professionals. From listing to receiving instant offers, every step is built to move deals forward faster and with total transparency.",
-      steps: [
+      "title": "How It Works?",
+      "description": "Cash My Property keeps every step simple. Buyers find and contact the right property in minutes, and professionals manage everything on CMP Connect — from listing to leads to Real Time Offer.",
+      "steps": [
         {
-          title: "Install the Application",
-          description: "Download Cash My Property and join a secure platform designed for professional real estate transactions."
+          "title": "Get the App or Visit the Website",
+          "description": "Download Cash My Property or open cmpdubai.com, and browse properties and new projects right away."
         },
         {
-          title: "Create & Verify Profile",
-          description: "Set up your profile and complete verification to access the platform and begin listing properties."
+          "title": "Create Your Account",
+          "description": "Buyers sign up for free to save properties and get alerts. Agents, agencies and developers join CMP Connect and complete verification."
         },
         {
-          title: "Enjoy the Features!",
-          description: "Track offers and close deals — all from the convenience of your phone."
+          "title": "Enjoy the Features!",
+          "description": "Find, compare and contact — or list, promote and track your leads — all from the convenience of your phone."
         }
       ]
     },
     download: {
-      title: "Download Cash My Property & Connect",
-      description: "List properties, receive instant offers, and manage transactions directly from your phone.",
-      googlePlay: "Get it on Google Play",
-      appStore: "Download on App Store"
+      "title": "Download Cash My Property & Connect",
+      "description": "Search properties, save favourites and get instant alerts — and manage your listings and leads on the go with CMP Connect.",
+      "googlePlay": "Get it on Google Play",
+      "appStore": "Download on App Store"
     },
     deleteAccount: {
       title: "Delete Your Account",
@@ -186,28 +186,36 @@ export const content = {
       contactButton: "Contact Support"
     },
     faq: {
-      title: "Frequently Asked Questions",
-      description: "Everything you need to know to get started with Cash My Property.",
-      questions: [
+      "title": "Frequently Asked Questions",
+      "description": "Everything you need to know to get started with Cash My Property.",
+      "questions": [
         {
-          q: "Who can register on Cash My Property?",
-          a: "Registration is exclusive to active RERA-licensed agents and verified real estate professionals in Dubai."
+          "q": "Who can use Cash My Property?",
+          "a": "Anyone can browse properties and new projects and contact agents or developers. A free account lets you save properties and get notifications. Agents, agencies and developers work with us through CMP Connect, our platform for professionals."
         },
         {
-          q: "How does the instant offer system work?",
-          a: "Agents list properties on the platform. Other verified agents/buyers can submit instant offers on the listing. This cuts out back-and-forth and fosters transparency in pricing."
+          "q": "I'm an agent or developer. How do I list my properties?",
+          "a": "Listings and projects are managed on CMP Connect, not on this website. Choose a package on the Pricing page and tap \"Get started\" to join. After CMP verifies your company, your live listings appear here automatically."
         },
         {
-          q: "Is there any cost to download the app?",
-          a: "No, the Cash My Property app is completely free to download from Google Play and Apple App Store."
+          "q": "How does Real Time Offer work?",
+          "a": "Real Time Offer is a time-limited offer on selected properties. DLD-registered agency brokers register for the offer (CMP reviews their documents) and then place offers before the countdown ends. Buyers can follow every offer, or ask a licensed broker to make offers for them."
         },
         {
-          q: "How can I delete my account?",
-          a: "You can delete your account directly from the website: Log in -> go to Dashboard -> Settings -> click 'Delete Account' tab -> confirm."
+          "q": "Is Cash My Property free for buyers?",
+          "a": "Yes. Browsing, saving properties and contacting agents or developers is free."
         },
         {
-          q: "What data is removed upon account deletion?",
-          a: "All personal details, profile data, and activity logs associated with your account will be permanently deleted and cannot be recovered."
+          "q": "Is there any cost to download the app?",
+          "a": "No, the Cash My Property app is completely free to download from Google Play and the Apple App Store."
+        },
+        {
+          "q": "How can I delete my account?",
+          "a": "You can delete your account directly from the website: Log in -> go to Dashboard -> Settings -> click 'Delete Account' tab -> confirm."
+        },
+        {
+          "q": "What data is removed upon account deletion?",
+          "a": "All personal details, profile data, and activity logs associated with your account will be permanently deleted and cannot be recovered."
         }
       ]
     }
