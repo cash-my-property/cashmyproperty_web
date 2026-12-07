@@ -1539,247 +1539,343 @@ export const content = {
     s5Desc: "We may update this Cookie Policy from time to time in order to reflect, for example, changes to the cookies we use or for other operational, legal, or regulatory reasons. Please re-visit this Cookie Policy regularly to stay informed about our use of cookies and related technologies."
   },
   guide: {
-    heroTag: "COMPREHENSIVE PLATFORM GUIDE",
-    title: "How to Use Cash My Property",
-    subtitle: "Your step-by-step master guide to buying, listing, realtime offers, contract signing, and role permissions across the UAE's premier real estate portal.",
-    searchPlaceholder: "Search guides, realtime offers, BRN verification, role switching...",
-    quickNavTitle: "Select a Guide Topic",
-    tabs: {
-      gettingStarted: "1. Account & Verification",
-      roleSwitcher: "2. Roles & Permissions",
-      buyerSimple: "3. Buyer - Simple Listings",
-      buyerRealtime: "4. Buyer - Realtime Offers",
-      sellerSimple: "5. Agent - Simple Listings",
-      sellerRealtime: "6. Agent - Realtime Offers"
+    "heroTag": "PLATFORM GUIDE",
+    "title": "How to Use Cash My Property",
+    "subtitle": "Everything you need to know: finding a property, new projects, Real Time Offers for brokers, and how agents, agencies and developers work with us on CMP Connect.",
+    "searchPlaceholder": "Search the guide: favourites, badges, CMP Connect, Real Time Offer…",
+    "filtering": "Showing results for",
+    "noResults": "Nothing in the guide matches your search. Try another word.",
+    "tabs": {
+      "gettingStarted": "Your Account",
+      "findProperty": "Find a Property",
+      "newProjects": "New Projects",
+      "realtime": "Real Time Offer",
+      "professionals": "Agents & Developers"
     },
-    gettingStarted: {
-      title: "Account Setup & Verification",
-      subtitle: "How to create an account, validate your BRN, submit Emirates ID, and complete OTP verification.",
-      steps: [
+    "gettingStarted": {
+      "title": "Create Your Account",
+      "subtitle": "A free account lets you save properties and get updates. Browsing and contacting agents works without one.",
+      "button": "Create account",
+      "note": "Are you an agent, agency or developer? You don't sign up here. See \"Agents & Developers\" to join CMP Connect.",
+      "steps": [
         {
-          num: "01",
-          title: "Choose Your Account Type",
-          desc: "Register as a Whitelisted Agent using your RERA Agent Registration Number (BRN) or as a Regular User. Whitelisted Agents get instant auto-filling of licensed credentials.",
-          tip: "Ensure your BRN is active with RERA Dubai / DLD before registering."
+          "num": "01",
+          "title": "Sign up for free",
+          "desc": "Enter your full name, email, mobile number and a password, or use \"Continue with Google\".",
+          "tip": "Passwords need at least 6 characters, one capital letter and one special character."
         },
         {
-          num: "02",
-          title: "Auto-Fill with RERA BRN",
-          desc: "Type your BRN into the BRN field on the registration page. Our system instantly verifies your Whitelist status with DLD databases, auto-populating your official name, email, phone, and card dates.",
-          tip: "If your BRN is already registered, the system will highlight the field and prompt you to log in."
+          "num": "02",
+          "title": "Verify your email",
+          "desc": "We send a 6-digit code to your email. Enter it on the verification screen to activate your account.",
+          "tip": "No email after a minute? Check your spam folder or tap \"Send the code again\"."
         },
         {
-          num: "03",
-          title: "Upload Required Documents",
-          desc: "Upload a legible PDF or Image of your Emirates ID (front & back) and specify your issue and expiry dates. All uploaded documents undergo strict compliance review.",
-          tip: "Accepted file formats: PDF, PNG, JPG, JPEG (Max 5MB)."
+          "num": "03",
+          "title": "Log in and manage your profile",
+          "desc": "Log in with your email and password (or Google). Update your name, phone and password from Dashboard → Settings.",
+          "tip": "Forgot your password? Use \"Forgot password\" on the login page."
         },
         {
-          num: "04",
-          title: "OTP Email Verification",
-          desc: "After submitting registration, a 6-digit OTP code is sent to your registered email. Enter the OTP code on the verification page to activate your account.",
-          tip: "Check your spam or junk folder if the OTP email does not arrive within 60 seconds."
+          "num": "04",
+          "title": "Turn on notifications",
+          "desc": "Open the bell icon in the top bar to see your notifications, and allow browser notifications to get alerts even when the site is closed.",
+          "tip": "You can switch notifications off again from your browser settings."
         }
       ]
     },
-    roleSwitcher: {
-      title: "Role Switcher & Access Rights",
-      subtitle: "Understand how Buyer and Agent modes work and how to switch roles seamlessly from the top navigation bar.",
-      intro: "CashMyProperty uses strict role isolation to protect marketplace integrity. Agents are focused on listing management and cannot browse buyer deals, while Buyers enjoy curated property feeds based on their buyer type.",
-      switchStepsTitle: "How to Switch Your Active Role:",
-      steps: [
-        "Click your profile icon or the 'Switch Role' button in the top navigation bar.",
-        "Select your desired mode: Buyer Mode or Agent Mode.",
-        "Confirm your role switch in the top header toggle.",
-        "Your navigation bar, dashboard links, and accessible features will instantly update to match your active mode."
+    "findProperty": {
+      "title": "Find a Property",
+      "subtitle": "Search homes for sale and rent, compare them, and talk to the listing agent directly.",
+      "button": "Browse properties",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Search",
+          "desc": "Use the search bar on the home page or the Buy / Rent pages. Pick a tab (Buy, Rent, New projects, Agents) and type a city, community or building to see suggestions.",
+          "tip": "Press Enter to see every result for what you typed."
+        },
+        {
+          "num": "02",
+          "title": "Filter and sort",
+          "desc": "Narrow results by category, property type, beds and baths, price, area, furnishing and amenities. Switch between grid and list view and sort by price.",
+          "tip": "Filters stay in the page link, so you can share or bookmark a search."
+        },
+        {
+          "num": "03",
+          "title": "Spotlight, Premium and Featured",
+          "desc": "These badges mark listings that agencies promote. They are shown first in every search; inside each group your chosen sort still applies.",
+          "tip": "Spotlight is the weekly top spot in a community."
+        },
+        {
+          "num": "04",
+          "title": "Check the property page",
+          "desc": "See all photos, key details, amenities, the location map and the regulatory information: DLD permit number, reference, and the agency's ORN and agent's BRN.",
+          "tip": "Tap any photo to open the full-screen gallery."
+        },
+        {
+          "num": "05",
+          "title": "Contact the agent",
+          "desc": "Use WhatsApp, Call or Email on the property page to reach the listing agent directly. The WhatsApp message includes a link to the property.",
+          "tip": "No account is needed to contact an agent."
+        },
+        {
+          "num": "06",
+          "title": "Save and compare",
+          "desc": "Tap the heart on any property to save it. Your saved properties are in Dashboard → Favorites.",
+          "tip": "Saving needs a free account."
+        },
+        {
+          "num": "07",
+          "title": "Check who you deal with",
+          "desc": "Open Find Agents to see agents, agencies and developers, their active listings and their recent sold and rented deals.",
+          "tip": "Agent profiles show the BRN and a verified badge when CMP has checked it."
+        }
       ]
     },
-    matrix: {
-      title: "Platform Feature Access Matrix",
-      subtitle: "Detailed breakdown of accessible features according to your active role & tier.",
-      headers: {
-        feature: "Platform Feature",
-        simpleBuyer: "Simple Buyer",
-        realtimeBuyer: "Realtime Buyer",
-        simpleSeller: "Simple Agent",
-        realtimeSeller: "Realtime Agent"
+    "newProjects": {
+      "title": "New Projects (Off-plan)",
+      "subtitle": "Explore new launches from developers: prices, payment plans and handover dates in one place.",
+      "button": "Browse new projects",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Browse projects",
+          "desc": "Open New Projects from the top menu. Filter by stage, property type, bedrooms, price and developer. Premium and Featured projects are shown first.",
+          "tip": "The home page also shows a projects slider."
+        },
+        {
+          "num": "02",
+          "title": "Read the project page",
+          "desc": "See the gallery, starting price, payment plan, handover date, amenities, key facts (such as RERA number, escrow bank and service charge), the map, and the brochure or video when available.",
+          "tip": "Every section only appears when the developer has filled it in."
+        },
+        {
+          "num": "03",
+          "title": "Talk to the developer",
+          "desc": "Use Call, WhatsApp or Email on the developer card. Your request goes straight to the developer's sales team.",
+          "tip": "Open the developer's profile to see all of their projects."
+        }
+      ]
+    },
+    "realtime": {
+      "title": "Real Time Offer (for brokers)",
+      "subtitle": "Time-limited offers on selected properties. Offers are placed by DLD-registered agency brokers.",
+      "button": "See Real Time Offers",
+      "note": "Buyers and developer teams can follow every offer but can't place offers. Want to buy? Contact a licensed agency broker who can make offers for you.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Follow live and upcoming offers",
+          "desc": "Open Real Time Offer to see live and upcoming properties with a countdown, the current price and the number of offers.",
+          "tip": "Spotlight, Premium and Featured offers are shown first."
+        },
+        {
+          "num": "02",
+          "title": "Log in with CMP Connect",
+          "desc": "Agency brokers log in on this website with their agency's CMP Connect account. Buyer accounts can only follow offers.",
+          "tip": "You can't take part in an offer listed by your own agency."
+        },
+        {
+          "num": "03",
+          "title": "Register for the offer",
+          "desc": "On the offer page, upload the documents asked for. CMP reviews them; you will see the status on the page and in Dashboard → My contracts.",
+          "tip": "You will get a notification when your registration is approved."
+        },
+        {
+          "num": "04",
+          "title": "Place your offers",
+          "desc": "Once approved, enter your amount on the offer page. The price updates live for everyone, and each offer must be higher than the current one.",
+          "tip": "Turn on notifications so you know when someone makes a higher offer."
+        },
+        {
+          "num": "05",
+          "title": "Track the result",
+          "desc": "Follow your offers in Dashboard → My offers. When the countdown ends you will see the result there and get a notification.",
+          "tip": ""
+        }
+      ]
+    },
+    "professionals": {
+      "title": "Agents, Agencies & Developers: CMP Connect",
+      "subtitle": "Professionals don't post on this website directly. You manage everything on CMP Connect, our separate platform, and your live listings appear here automatically.",
+      "button": "See packages",
+      "joinButton": "Join CMP Connect",
+      "steps": [
+        {
+          "num": "01",
+          "title": "One platform for your business",
+          "desc": "CMP Connect is where agencies and developers manage listings, new projects, Real Time Offer properties, enquiries and their team.",
+          "tip": "It is a separate platform from this buyer website."
+        },
+        {
+          "num": "02",
+          "title": "Join with a package",
+          "desc": "Pick a listing credit package on the Pricing page and tap \"Get started\" to open CMP Connect onboarding. CMP checks your trade licence, ORN and BRN before you go live.",
+          "tip": "Packages are billed monthly with no contract; you can cancel anytime."
+        },
+        {
+          "num": "03",
+          "title": "Publish listings",
+          "desc": "Create and publish listings on CMP Connect. Credits are used per listing based on community, sale or rent, and price band. Once live, the listing shows on cmpdubai.com with your company watermark on the photos.",
+          "tip": "Keep your Trakheesi permit valid for every listing."
+        },
+        {
+          "num": "04",
+          "title": "Developers: publish projects",
+          "desc": "Developers add new projects with photos, unit types, payment plans and handover dates. Buyers reach your sales team by call, WhatsApp or email.",
+          "tip": ""
+        },
+        {
+          "num": "05",
+          "title": "Real Time Offer properties",
+          "desc": "Agencies submit properties for Real Time Offer from CMP Connect. After CMP approval they go live on the Real Time Offer page with a countdown.",
+          "tip": ""
+        },
+        {
+          "num": "06",
+          "title": "Get more views",
+          "desc": "Use credits to make a listing Featured or Premium, or win the weekly Spotlight for a community. These are shown first in search with a badge.",
+          "tip": ""
+        },
+        {
+          "num": "07",
+          "title": "Every enquiry is a lead",
+          "desc": "Each WhatsApp, Call or Email tap on your listing or project is saved as a lead in CMP Connect, so your team can follow up.",
+          "tip": ""
+        }
+      ]
+    },
+    "matrix": {
+      "title": "Who Can Do What",
+      "subtitle": "What each type of user can do on this website and on CMP Connect.",
+      "headers": {
+        "feature": "Feature",
+        "guest": "Visitor",
+        "buyer": "Buyer account",
+        "broker": "Agency broker",
+        "developer": "Developer team"
       },
-      rows: [
-        { feature: "Browse Simple Listings & Search", sb: "Yes", rb: "No", ss: "No (Redirected)", rs: "No (Redirected)" },
-        { feature: "Contact Verified Agents (WhatsApp/Call/Email)", sb: "Yes", rb: "No", ss: "No", rs: "No" },
-        { feature: "Browse Realtime Distress Offers", sb: "No", rb: "Yes", ss: "No (Redirected)", rs: "No (Redirected)" },
-        { feature: "Digital Undertaking Letter / MOA Signing", sb: "No", rb: "Yes", ss: "No", rs: "No" },
-        { feature: "Place Real-Time Offers & Countdown Access", sb: "No", rb: "Yes", ss: "No", rs: "No" },
-        { feature: "Add Simple Property Listing", sb: "No", rb: "No", ss: "Yes", rs: "No" },
-        { feature: "Add Realtime Distress Listing", sb: "No", rb: "No", ss: "No", rs: "Yes" },
-        { feature: "Track Admin Verification Status", sb: "No", rb: "No", ss: "Yes", rs: "Yes" },
-        { feature: "View Live Incoming Buyer Offers & Accept Deals", sb: "No", rb: "No", ss: "No", rs: "Yes" },
-        { feature: "Agents Directory & Agent Detailed Profiles (/sellers)", sb: "Yes", rb: "No", ss: "No", rs: "No" }
-      ]
-    },
-    buyerSimple: {
-      title: "Buyer Guide - Simple Listings",
-      subtitle: "How to search, filter, evaluate properties, contact verified agents, and save your favourite listings.",
-      steps: [
+      "values": {
+        "yes": "Yes",
+        "no": "No",
+        "connect": "On CMP Connect"
+      },
+      "rows": [
         {
-          num: "01",
-          title: "Search & Filter Properties",
-          desc: "Use the Hero Search Widget or the All Listings page (`/simple-listings`) to filter properties by City (Dubai, Abu Dhabi, etc.), Property Category (Residential, Commercial), Purpose (Sale, Rent), and Price Range.",
-          tip: "Use the left filter drawer on mobile for fast capsule filtering."
+          "feature": "Browse listings, new projects and agents",
+          "g": "yes",
+          "b": "yes",
+          "a": "yes",
+          "d": "yes"
         },
         {
-          num: "02",
-          title: "Inspect Property Details & Specifications",
-          desc: "Click any listing card to view high-resolution photo galleries, key specifications (Bedrooms, Washrooms, Built-up Area), property description, unit number, and Trakheesi permit details.",
-          tip: "Hover over key spec cards to view full text titles."
+          "feature": "Contact an agent or developer (WhatsApp, Call, Email)",
+          "g": "yes",
+          "b": "yes",
+          "a": "yes",
+          "d": "yes"
         },
         {
-          num: "03",
-          title: "Interactive Google Map Location",
-          desc: "Scroll to the Property Map Card on the right side of the detail page to view exact property coordinates, live map iframe, and get direct driving directions on Google Maps.",
-          tip: "Click 'Open in Google Maps' to open navigation on your phone."
+          "feature": "Save favourites and get notifications",
+          "g": "no",
+          "b": "yes",
+          "a": "yes",
+          "d": "yes"
         },
         {
-          num: "04",
-          title: "Direct Agent Contact Options",
-          desc: "Connect directly with verified listing agents using 1-click action buttons: Direct WhatsApp chat, Direct SIM Call (`tel:`), or Direct Email.",
-          tip: "View the agent's full profile to check their active listings & track record."
+          "feature": "Follow Real Time Offers",
+          "g": "yes",
+          "b": "yes",
+          "a": "yes",
+          "d": "yes",
+          "rto": true
         },
         {
-          num: "05",
-          title: "Save Favourites & Share Links",
-          desc: "Click the Heart icon to add listings to your Saved Favourites (`/dashboard/favorites`). Click 'Share Property' to generate a secure shareable link token.",
-          tip: "Shareable links allow non-registered colleagues to view property details."
+          "feature": "Register for and place Real Time Offers",
+          "g": "no",
+          "b": "no",
+          "a": "yes",
+          "d": "no",
+          "rto": true
+        },
+        {
+          "feature": "Publish listings",
+          "g": "no",
+          "b": "no",
+          "a": "connect",
+          "d": "connect"
+        },
+        {
+          "feature": "Publish new projects",
+          "g": "no",
+          "b": "no",
+          "a": "no",
+          "d": "connect"
+        },
+        {
+          "feature": "Submit Real Time Offer properties",
+          "g": "no",
+          "b": "no",
+          "a": "connect",
+          "d": "no",
+          "rto": true
+        },
+        {
+          "feature": "See enquiries (leads) from buyers",
+          "g": "no",
+          "b": "no",
+          "a": "connect",
+          "d": "connect"
         }
       ]
     },
-    buyerRealtime: {
-      title: "Buyer Guide - Realtime Distress Offers",
-      subtitle: "How to participate in realtime property offers, sign digital Undertaking Letters, and secure distress deals.",
-      steps: [
+    "faqs": {
+      "title": "Frequently Asked Questions",
+      "subtitle": "Quick answers to common questions about Cash My Property.",
+      "list": [
         {
-          num: "01",
-          title: "Browse Realtime Offers & Countdown Timers",
-          desc: "Navigate to the Realtime Offers portal (`/auctions`). Inspect live offer cards featuring live countdown timers (Days, Hours, Minutes), current highest offer, and starting prices.",
-          tip: "Listings marked with a green pulse dot are actively accepting realtime offers."
+          "q": "I'm an agent. Where do I add my listings?",
+          "a": "On CMP Connect, not on this website. Choose a package on the Pricing page and tap \"Get started\" to join. Once your listing is live on CMP Connect it appears here automatically."
         },
         {
-          num: "02",
-          title: "Sign Digital Undertaking Letter (MOA)",
-          desc: "Before placing your first offer, click 'Sign Contract / Undertaking'. Review the official legal terms, fill in your passport/Emirates ID details, and sign the digital MOA contract.",
-          tip: "Once approved, your contract status turns to SIGNED & APPROVED."
+          "q": "Is Cash My Property free for buyers?",
+          "a": "Yes. Browsing, saving properties and contacting agents or developers is free."
         },
         {
-          num: "03",
-          title: "Place Real-Time Offers",
-          desc: "Enter your offer amount in the Buyer Action Sidebar. Our WebSocket engine updates the highest offer across all connected users instantly without page refreshes.",
-          tip: "Offers must exceed the current highest offer by the minimum offer increment."
+          "q": "What do Spotlight, Premium and Featured mean?",
+          "a": "They are paid placements that agencies and developers use to promote a listing or project. They are shown first in search and marked with a badge. Spotlight is the weekly top spot in a community."
         },
         {
-          num: "04",
-          title: "Instant Web Push & Bell Notifications",
-          desc: "Receive real-time notifications when another buyer places a higher offer, when an offer timer is extended, or when the agent accepts your offer.",
-          tip: "Enable FCM Web Push Notifications in your browser for instant alerts."
+          "q": "Can I make a Real Time Offer as a buyer?",
+          "a": "No. Real Time Offers are placed by DLD-registered agency brokers. You can follow every offer on the site; to buy, contact a licensed agency broker who can make offers for you."
         },
         {
-          num: "05",
-          title: "Offer Completion & Accepted Offer",
-          desc: "When the countdown expires, if your offer is the highest accepted offer, you will receive official confirmation and transaction instructions in your Dashboard (`/dashboard/bids`).",
-          tip: "Track signed contracts in `/dashboard/contracts`."
+          "q": "How do I know a listing is genuine?",
+          "a": "Listings come from companies that CMP has verified. Each property page shows its regulatory information, including the DLD permit number, the agency's ORN and the agent's BRN."
+        },
+        {
+          "q": "How do I switch the language or use dark mode?",
+          "a": "Use the globe icon in the top bar to switch between English and Arabic, and the sun/moon icon to switch between light and dark mode."
         }
       ]
     },
-    sellerSimple: {
-      title: "Agent Guide - Simple Listings",
-      subtitle: "How to submit simple listings, track verification status, monitor view analytics, and update details.",
-      steps: [
-        {
-          num: "01",
-          title: "Add a Simple Property Listing",
-          desc: "Switch to Agent Mode and navigate to 'Add Simple Property' (`/dashboard/seller/add-simple-property`). Enter title, location, category, purpose, price, bedrooms, washrooms, area, and upload property photos.",
-          tip: "High-resolution photos increase buyer inquiries by up to 3x."
-        },
-        {
-          num: "02",
-          title: "Track Admin Verification Status",
-          desc: "Submissions are instantly sent to the CMP compliance team. Track verification status on your Agent Dashboard (`/dashboard/seller/simple-listings`): PENDING, VERIFIED, ACTIVE, or REJECTED.",
-          tip: "If a listing is rejected, click to view exact admin rejection notes and re-submit."
-        },
-        {
-          num: "03",
-          title: "Monitor Listing Analytics & Enquiries",
-          desc: "View listing performance, total views, and inquiry activity directly on your Agent Analytics dashboard.",
-          tip: "Keep your contact information updated in Profile Settings."
-        },
-        {
-          num: "04",
-          title: "Edit & Update Properties",
-          desc: "Easily edit pricing, photos, or description anytime from your My Properties table (`/dashboard/seller/properties`).",
-          tip: "Changes to active listings undergo quick security re-validation."
-        }
-      ]
+    "cta": {
+      "title": "Ready to get started?",
+      "subtitle": "Find your next home, or bring your listings to thousands of buyers with CMP Connect.",
+      "buyerButton": "Browse properties",
+      "proButton": "For agents & developers"
     },
-    sellerRealtime: {
-      title: "Agent Guide - Realtime Distress Offers",
-      subtitle: "How to launch realtime distress offers, set reserve prices, track incoming live offers, and accept winning offers.",
-      steps: [
-        {
-          num: "01",
-          title: "Create a Realtime Distress Offer Listing",
-          desc: "Navigate to 'Add Realtime Property' (`/dashboard/seller/add-property`). Specify property details, starting price, reserve price, offer start time, and offer duration.",
-          tip: "Setting an attractive starting price creates competitive offering momentum."
-        },
-        {
-          num: "02",
-          title: "Admin Approval & Live Activation",
-          desc: "CMP compliance verifies property title deed, Trakheesi permit, and agent authorization. Once approved, the listing goes live on the public `/auctions` portal.",
-          tip: "You will receive an instant notification when your listing goes live."
-        },
-        {
-          num: "03",
-          title: "Monitor Live Incoming Buyer Offers",
-          desc: "Watch live buyer offers populate in real time on your Agent Offers Dashboard (`/dashboard/seller/auctions`). View participant counters and live offer progression.",
-          tip: "All participants are verified and signed under legal Undertaking Letters."
-        },
-        {
-          num: "04",
-          title: "Accept Offer & Complete Transaction",
-          desc: "Accept the highest offer at listing close or accept a strong offer before countdown ends. Once accepted, CMP initiates contract execution and transfer coordination.",
-          tip: "Review completed deals in `/dashboard/seller/sold-history`."
-        }
-      ]
-    },
-    faqs: {
-      title: "Frequently Asked Questions",
-      subtitle: "Quick answers to common questions about Cash My Property.",
-      list: [
-        {
-          q: "Why can't I browse property listings while in Agent Mode?",
-          a: "Agents on CMP have dedicated tools to manage listings and track offers. To maintain strict role isolation and prevent confusion, browsing buyer feeds is reserved for Buyer Mode. Simply click 'Switch Role' in the top navigation bar to switch to Buyer Mode anytime."
-        },
-        {
-          q: "What is the difference between a Simple Listing and a Realtime Distress Offer?",
-          a: "Simple Listings are standard property classifieds where buyers contact agents directly via WhatsApp/Call/Email. Realtime Distress Offers are time-bound live offering events where verified buyers sign digital MOA contracts and place competitive realtime offers."
-        },
-        {
-          q: "How does RERA BRN Auto-Fill work during signup?",
-          a: "When you enter your RERA Agent Registration Number (BRN), our backend checks the official DLD database. If your BRN is whitelisted, your licensed name, phone, email, and card dates are automatically populated and locked for compliance."
-        },
-        {
-          q: "What is the Undertaking Letter / MOA requirement for Realtime Offers?",
-          a: "To ensure 100% serious buyers, CMP requires buyers to sign a digital Undertaking Letter before placing offers. This ensures all offers are legally binding and protects agents from non-serious offers."
-        },
-        {
-          q: "How do I switch languages or toggle Dark Mode?",
-          a: "Use the Globe icon in the Navbar to switch between English and Arabic (with full RTL support). Click the Sun/Moon icon to toggle between Light Mode and CMP Signature Dark Mode."
-        }
-      ]
-    },
-    cta: {
-      title: "Ready to Experience the Future of UAE Real Estate?",
-      subtitle: "Join thousands of verified buyers and real estate agents on Cash My Property today.",
-      buyerButton: "Explore Realtime Offers",
-      sellerButton: "List a Property Now"
+    "widget": {
+      "title": "Quick help",
+      "subtitle": "Cash My Property guide",
+      "buyerContact": "Contact the listing agent directly by WhatsApp, Call or Email from any property page.",
+      "buyerSave": "Create a free account to save properties and get notifications.",
+      "buyerRto": "Real Time Offers are placed by agency brokers. You can follow them, or ask a broker to offer for you.",
+      "proConnect": "Manage your listings, projects and enquiries on CMP Connect.",
+      "proRto": "Brokers: register on an offer page and place offers here with your CMP Connect login.",
+      "open": "Open the full guide",
+      "button": "How to use?"
     }
   },
   categories: {

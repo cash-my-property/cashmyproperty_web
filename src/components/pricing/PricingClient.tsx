@@ -4,10 +4,11 @@ import { useState } from "react";
 import { Check, Gift, PackageX, ShieldCheck, Sparkles } from "lucide-react";
 import Dirham from "@/components/Dirham";
 import { useDictionary } from "@/components/DictionaryProvider";
+import { CONNECT_ONBOARDING_URL } from "@/config/connect";
 import type { PublicPackageCard, PublicPackages } from "@/services/connectPublicService";
 
-/** "Get started" → CMP Connect signup/onboarding (hardcoded) */
-const ONBOARDING_URL = "https://staging-connect.cmpdubai.com/onboarding";
+/** "Get started" → CMP Connect signup/onboarding (hardcoded, src/config/connect.ts) */
+const ONBOARDING_URL = CONNECT_ONBOARDING_URL;
 
 const numFmt = (n: number) => Math.round(n).toLocaleString("en-US");
 const fmtRate = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
