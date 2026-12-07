@@ -45,7 +45,7 @@ import dynamic from "next/dynamic";
 import Dirham from "@/components/Dirham";
 import PropertyRegulatoryInfo from "@/components/listings/PropertyRegulatoryInfo";
 import PropertyGallery from "@/components/listings/PropertyGallery";
-import PlacementBadge from "@/components/listings/PlacementBadge";
+import { ListingPlacementBadges, hasListingBadges } from "@/components/listings/PlacementBadge";
 import PropertyBreadcrumb from "@/components/listings/PropertyBreadcrumb";
 
 const PropertyMapCard = dynamic(() => import("@/components/listings/PropertyMapCard"), {
@@ -381,7 +381,7 @@ export default function PropertyDetailClient({ id, initialData, locale }: Proper
           <PropertyGallery
             images={images}
             title={title}
-            overlay={propertyInfo?.placement ? <PlacementBadge placement={propertyInfo.placement} size="md" /> : undefined}
+            overlay={hasListingBadges(propertyInfo) ? <ListingPlacementBadges item={propertyInfo} size="md" /> : undefined}
           />
 
           {/* Title, Actions & Pricing Header Card */}

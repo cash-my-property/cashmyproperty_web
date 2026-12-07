@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Bed, Bath, Square, MapPin, Clock, Heart } from "lucide-react";
 import Dirham from "@/components/Dirham";
 import RtoStatusBadge from "@/components/listings/RtoStatusBadge";
-import PlacementBadge from "@/components/listings/PlacementBadge";
+import { ListingPlacementBadges } from "@/components/listings/PlacementBadge";
 import PropertyCardImageCarousel from "@/components/listings/PropertyCardImageCarousel";
 import PropertySellerCardStrip from "@/components/listings/PropertySellerCardStrip";
 import { extractPropertyImages } from "@/utils/imageUrl";
@@ -145,7 +145,7 @@ export default function PropertyGridCard({
   ) : (
     <div className="flex flex-wrap items-center gap-1.5">
       {/* Paid placement (Spotlight / Premium / Featured / Boosted) pehle, phir status */}
-      <PlacementBadge placement={item.placement} />
+      <ListingPlacementBadges item={item} />
       <div className="bg-[#1A3626]/85 backdrop-blur-md text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm border border-white/10">
         {item.status || pc?.active || "Active"}
       </div>

@@ -17,6 +17,25 @@ const STYLES: Record<ListingPlacement, { cls: string; Icon: typeof Crown }> = {
 
 export const isPlacement = (v: unknown): v is ListingPlacement => typeof v === "string" && v in STYLES;
 
+/**
+ * Listing ke badges (backend 9044586): Spotlight sirf `placements[]` mein aata hai, `placement` = tier (PREMIUM / FEATURED / STANDARD).
+ * Spotlight ho to pehle Spotlight, phir tier badge — e.g. ["SPOTLIGHT","PREMIUM"] → Spotlight + Premium. Kuch na ho to null.
+ */
+export const hasListingBadges = (item: { placement?: unknown; placements?: unknown } | null | undefined) =>
+  (Array.isArray(item?.placements) && item.placements.includes("SPOTLIGHT")) || isPlacement(item?.placement);
+
+export function ListingPlacementBadges({ item, size = "sm" }: { item: { placement?: unknown; placements?: unknown } | null | undefined; size?: "sm" | "md" }) {
+  if (!hasListingBadges(item)) return null;
+  const spotlight = Array.isArray(item?.placements) && item.placements.includes("SPOTLIGHT");
+  const tier = item?.placement === "SPOTLIGHT" ? null : (item?.placement as string | null | undefined);
+  return (
+    <>
+      {spotlight && <PlacementBadge placement="SPOTLIGHT" size={size} />}
+      <PlacementBadge placement={tier} size={size} />
+    </>
+  );
+}
+
 export default function PlacementBadge({ placement, size = "sm" }: { placement?: string | null; size?: "sm" | "md" }) {
   const { dict } = useDictionary();
   if (!isPlacement(placement)) return null;
