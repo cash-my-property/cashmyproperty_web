@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { useDictionary } from "@/components/DictionaryProvider";
 import { features } from "@/config/features";
-import { CONNECT_ONBOARDING_URL } from "@/config/connect";
+import { useConnectOnboardingUrl } from "@/config/connect";
 
 type Step = { num: string; title: string; desc: string; tip?: string };
 type SectionKey = "gettingStarted" | "findProperty" | "newProjects" | "realtime" | "professionals";
@@ -38,6 +38,7 @@ type MatrixRow = { feature: string; g: Cell; b: Cell; a: Cell; d: Cell; rto?: bo
 export default function PlatformGuideClient() {
   const { dict, locale } = useDictionary();
   const guide = dict.guide;
+  const onboardingUrl = useConnectOnboardingUrl();
 
   const [activeTab, setActiveTab] = useState<SectionKey>("gettingStarted");
   const [searchQuery, setSearchQuery] = useState("");
@@ -184,7 +185,7 @@ export default function PlatformGuideClient() {
                     <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                   </Link>
                   {key === "professionals" && sec.joinButton && (
-                    <a href={CONNECT_ONBOARDING_URL} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 border-[#1A3626] dark:border-[#c9a14b] text-[#1A3626] dark:text-[#c9a14b] font-bold text-xs hover:bg-[#1A3626]/5 transition-colors shrink-0">
+                    <a href={onboardingUrl} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 border-[#1A3626] dark:border-[#c9a14b] text-[#1A3626] dark:text-[#c9a14b] font-bold text-xs hover:bg-[#1A3626]/5 transition-colors shrink-0">
                       <span>{sec.joinButton}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>

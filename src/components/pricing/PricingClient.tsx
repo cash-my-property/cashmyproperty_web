@@ -4,11 +4,9 @@ import { useState } from "react";
 import { Check, Gift, PackageX, ShieldCheck, Sparkles } from "lucide-react";
 import Dirham from "@/components/Dirham";
 import { useDictionary } from "@/components/DictionaryProvider";
-import { CONNECT_ONBOARDING_URL } from "@/config/connect";
+import { useConnectOnboardingUrl } from "@/config/connect";
 import type { PublicPackageCard, PublicPackages } from "@/services/connectPublicService";
 
-/** "Get started" → CMP Connect signup/onboarding (hardcoded, src/config/connect.ts) */
-const ONBOARDING_URL = CONNECT_ONBOARDING_URL;
 
 const numFmt = (n: number) => Math.round(n).toLocaleString("en-US");
 const fmtRate = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
@@ -28,6 +26,8 @@ function Money({ value, className = "", decimals = false }: { value: number; cla
  */
 export default function PricingClient({ packages }: { packages: PublicPackages | null }) {
   const { dict } = useDictionary();
+  // "Get started" → CMP Connect onboarding: production domain pe connect.cmpdubai.com, warna staging (src/config/connect.ts)
+  const onboardingUrl = useConnectOnboardingUrl();
   const t = dict.pricingPage;
   const [mode, setMode] = useState<"monthly" | "yearly">("monthly");
 
@@ -38,7 +38,7 @@ export default function PricingClient({ packages }: { packages: PublicPackages |
   const yearlyPct = Math.max(0, ...(packages?.yearly || []).map((c) => c.comparison?.savingPct || 0));
   const withRate = (s: string) => (rate != null ? s.replace("{rate}", fmtRate(rate)) : "");
   const ctaHref = (key: string) => {
-    const u = new URL(ONBOARDING_URL);
+    const u = new URL(onboardingUrl);
     u.searchParams.set("plan", key); // backend: links plan `key` par (jaise pro-yearly)
     return u.toString();
   };
